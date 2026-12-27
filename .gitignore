@@ -1,0 +1,14 @@
+/.quarto/
+**/*.quarto_ipynb
+/docs/
+*_files/
+/*.html
+/*.pdf
+/*.docx
+.DS_Store
+.luarc.json
+.claude/
+to-do.txt
+todo.txt
+prompt.txt
+/_extensions/royfrancis/

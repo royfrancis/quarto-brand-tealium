@@ -1,0 +1,16 @@
+docs
+report
+slides
+data
+assets
+tests
+_quarto.yml
+_*.*
+*.qmd
+changelog.md
+preview.*
+styles.*
+to-do.txt
+todo.txt
+prompt.txt
+preview.webp
