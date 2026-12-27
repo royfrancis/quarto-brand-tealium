@@ -1,0 +1,7 @@
+/* Drawn as a banner background so that custom banners replace it. Without the brand the variable is not defined and nothing is drawn */
+header .quarto-title-banner {
+  background-image: var(--tealium-banner), url("digits.svg");
+}
+:where(body.quarto-dark) header .quarto-title-banner {
+  background-image: var(--tealium-banner), url("digits-dark.svg");
+}

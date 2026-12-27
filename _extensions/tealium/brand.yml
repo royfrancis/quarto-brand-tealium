@@ -1,0 +1,464 @@
+# Quarto hands this file to Pandoc several times over in one environment variable, which Linux limits to 128 KB.
+# Keep it small, and place images in assets instead
+meta:
+  name:
+    short: Tealium
+    full: Tealium Quarto Theme
+  link:
+    home: https://royfrancis.github.io/quarto-brand-tealium/
+    github: https://github.com/royfrancis/quarto-brand-tealium
+  description: >
+    A clear, technical Quarto brand theme in soft teal, with dark slate text,
+    square corners, light shadows, a dotted page and a binary digit motif.
+
+logo:
+  images:
+    favicon:
+      path: assets/favicon.png
+      alt: Tealium
+    tealium:
+      path: assets/tealium.svg
+      alt: Tealium
+    tealium-dark:
+      path: assets/tealium-dark.svg
+      alt: Tealium
+  # Quarto takes the website favicon from the small logo
+  small: favicon
+  medium:
+    light: tealium
+    dark: tealium-dark
+
+color:
+  palette:
+    # Teals
+    teal: "#4c979f"
+    teal-dark: "#37757d"
+    teal-deep: "#2f6f77"
+    teal-light: "#a6cbcf"
+    mist: "#d1e5e6"
+    mist-light: "#edf5f5"
+
+    # Text and Code
+    ink: "#1c2833"
+    steel: "#496985"
+    steel-light: "#8fb0cc"
+    gray: "#696969"
+    smoke: "#f5f5f5"
+    white: "#ffffff"
+
+    # Supporting Semantics
+    sage: "#6b9f7f"
+    sage-light: "#8cc3a2"
+    berry: "#b5495b"
+    berry-light: "#e58a9a"
+    rust: "#cf6a45"
+    rust-light: "#e89573"
+    gold: "#d4a02f"
+    gold-light: "#e6bd5c"
+
+    # Light Mode Page
+    frost: "#fafcfc"
+
+    # Dark Mode Text
+    fog: "#dbe6e7"
+    haze: "#9bacae"
+
+    # Dark Mode Surfaces
+    lagoon: "#173b41"
+    trench: "#0e1517"
+    abyss: "#141d20"
+    slate: "#1f2c30"
+
+  foreground:
+    light: ink
+    dark: fog
+  background:
+    light: white
+    dark: abyss
+  primary: teal
+  secondary: teal-light
+  tertiary: mist
+  success:
+    light: sage
+    dark: sage-light
+  info:
+    light: steel
+    dark: steel-light
+  warning:
+    light: gold
+    dark: gold-light
+  danger:
+    light: berry
+    dark: berry-light
+  light:
+    light: smoke
+    dark: slate
+  dark:
+    light: ink
+    dark: trench
+
+typography:
+  fonts:
+    - family: Albert Sans
+      source: google
+      weight: [300, 400, 500, 600, 700]
+      style: [normal, italic]
+    - family: Fira Mono
+      source: google
+      weight: [400, 500, 700]
+
+  base:
+    family: Albert Sans
+    weight: 400
+  headings:
+    family: Albert Sans
+    weight: 600
+    color:
+      light: ink
+      dark: mist-light
+  monospace:
+    family: Fira Mono
+    weight: 400
+  monospace-inline:
+    color:
+      light: steel
+      dark: steel-light
+    background-color:
+      light: smoke
+      dark: slate
+  monospace-block:
+    color:
+      light: steel
+      dark: steel-light
+    background-color:
+      light: smoke
+      dark: trench
+    line-height: 1.4
+  link:
+    color:
+      light: teal-deep
+      dark: teal-light
+    decoration: underline
+
+defaults:
+  bootstrap:
+    # Set here because the website defaults would otherwise win. The border is translucent to suit both modes
+    functions: |
+      $border-color: rgba(#696969, 0.3);
+      $border-radius: 0; $border-radius-sm: 0; $border-radius-lg: 0;
+      $font-size-root: 18px;
+      $h1-font-size: 1.802rem;
+      $h2-font-size: 1.602rem;
+      $h3-font-size: 1.424rem;
+      $h4-font-size: 1.266rem;
+      $h5-font-size: 1.125rem;
+      $h6-font-size: 1rem;
+    defaults:
+      # Web-only sizes, kept here so that slides keep their own scale
+      font-size-base: "1rem"
+      code-font-size: "0.85em"
+      body-emphasis-color: "$body-color"
+      link-hover-color: "if(lightness($body-bg) < 50%, $brand-mist, darken($brand-teal-deep, 10%))"
+      toc-inactive-border: "$border-color"
+      navbar-bg: "if(lightness($body-bg) < 50%, $brand-lagoon, $brand-mist)"
+      navbar-fg: "if(lightness($body-bg) < 50%, $brand-mist, $brand-ink)"
+      navbar-hl: "if(lightness($body-bg) < 50%, $brand-teal-light, $brand-teal-deep)"
+      footer-bg: "$body-bg"
+      footer-fg: "if(lightness($body-bg) < 50%, $brand-haze, $brand-gray)"
+      quarto-search-collapse-icon-size: "1.1rem"
+      sidebar-bg: "$body-bg"
+      code-block-border-color: "transparent"
+      callout-border-width: "1px"
+      callout-color-note: "$primary"
+      callout-color-tip: "$success"
+      callout-color-important: "$danger"
+      callout-color-caution: "if(lightness($body-bg) < 50%, $brand-rust-light, $brand-rust)"
+      callout-color-warning: "$warning"
+      accordion-button-active-bg: "$navbar-bg"
+      accordion-button-active-color: "$body-color"
+      accordion-icon-active-color: "$body-color"
+      list-group-disabled-color: "$footer-fg"
+      list-group-action-color: "$body-color"
+      mermaid-edge-color: "$navbar-hl"
+      mermaid-node-fg-color: "$body-color"
+      mermaid-label-fg-color: "$body-color"
+    rules: |
+      /* Dark mode is compiled separately, so it is detected from the background */
+      $dark: lightness($body-bg) < 50%;
+
+      /* One color across navbar and banner. Low specificity keeps title-block-banner settings working */
+      .navbar, header .quarto-title-banner { background-color: $navbar-bg; border: 0; }
+      .navbar-nav { font-size: 0.85em; letter-spacing: 0.1em; }
+      .navbar .nav-link.active { font-weight: 700; }
+
+      /* Dotted page. The footer and a sidebar beside the content let it through, a sidebar that opens over the content on small screens stays solid */
+      body {
+        background-color: if($dark, $body-bg, $brand-frost);
+        background-image: radial-gradient(#{if($dark, rgba($brand-teal-light, 0.22), $brand-teal-light)} 0.65px, transparent 0.65px);
+        background-size: 13px 13px;
+      }
+      .nav-footer { background-color: transparent; }
+      @include media-breakpoint-up(lg) { #quarto-sidebar.sidebar { background-color: transparent; } }
+
+      /* Brand logo in the navbar or sidebar. Logos set by the website keep the Quarto size */
+      $logo: '[src*="assets/tealium"]';
+      .navbar-logo#{$logo} { flex: none; height: 24px; max-width: none; margin-right: 0.5rem; }
+      .navbar-brand-logo:has(#{$logo}) { flex: none; }
+      /* On phones only the leaves show, which leaves room for the website title */
+      @include media-breakpoint-down(sm) { .navbar-logo#{$logo} { width: 23px; object-fit: cover; object-position: left; } }
+      .sidebar-logo#{$logo} { width: 9rem; }
+      .nav-fixed #quarto-sidebar .sidebar-logo-link:has(#{$logo}) { display: none; }
+
+      /* Binary digits that grow towards the right edge, on a tile that repeats downwards. The images are set in assets/banner.css, which is loaded by shortcodes.lua since they are too large for this file */
+      :root { --tealium-banner: none; }
+      header .quarto-title-banner {
+        background-position: right top;
+        background-size: auto;
+        background-repeat: repeat-y;
+        /* The faint side of the tile falls behind the title on small screens */
+        @include media-breakpoint-down(md) { background-position-x: calc(100% + 22rem); }
+      }
+
+      /* Mode switch as a moon or sun mask in the text color. Important overrides the default images */
+      $toggle-icon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      @if $dark {
+        $toggle-icon: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
+      }
+      .quarto-color-scheme-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        transition: background-color 0.15s;
+        &.top-right { z-index: $zindex-fixed; color: $body-color; }
+        body:has(.quarto-title-banner) > &.top-right { color: bannerColor(); }
+        .sidebar-navigation & { margin-block: -0.2rem; }
+        &:hover, &:focus-visible { background-color: color-mix(in srgb, currentcolor 14%, transparent); }
+        .bi { display: block; padding: 0; line-height: 1; }
+        .bi::before {
+          display: block;
+          width: 1.1rem;
+          height: 1.1rem;
+          background: currentcolor !important;
+          mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">#{$toggle-icon}</svg>') center / contain no-repeat;
+        }
+      }
+
+      /* Search icon aligned with the other icons, slightly thicker */
+      .navbar #quarto-search .aa-DetachedSearchButton {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        padding: 0;
+        .aa-SubmitIcon { display: block; stroke: currentcolor; stroke-width: 0.2; }
+      }
+
+      /* Keeps the switch beside the search icon in a collapsed navbar */
+      @each $size in (sm, md, lg, xl, xxl) {
+        @include media-breakpoint-down($size) {
+          .navbar-expand-#{$size} .navbar-brand-container { flex: 1; max-width: none; }
+        }
+      }
+
+      /* Text */
+      .largest { font-size: 1.953em; }
+      .larger { font-size: 1.563em; }
+      .large { font-size: 1.25em; }
+      .small { font-size: 0.8em; }
+      .smaller { font-size: 0.64em; }
+      .smallest { font-size: 0.512em; }
+      :is(h4, h5, h6) { font-weight: 400; }
+      .quarto-title .subtitle { font-weight: 300; }
+      .header-section-number { color: inherit; }
+      /* Captions, margin notes and muted text would otherwise take the pale secondary color */
+      body { --bs-secondary-color: #{$footer-fg}; }
+      :is(caption, figcaption, .figure-caption, .subfigure-caption, .table-caption, .panel-caption, .margin-caption, aside, .aside, .column-margin, .form-text) { color: $footer-fg; }
+      main table { --bs-table-bg: #{if($dark, $brand-trench, $white)}; font-size: 0.85em; background-color: var(--bs-table-bg); }
+      main :is(th, td) { vertical-align: middle; }
+      main .blockquote {
+        padding: 0.75rem 1.25rem;
+        color: $body-color;
+        background-color: if($dark, $brand-slate, $brand-mist-light);
+        border-left: 0.25rem solid $primary;
+        border-radius: $border-radius;
+      }
+      main .blockquote > :last-child { margin-bottom: 0; }
+
+      /* Buttons, badges and alerts. A button or badge without a color class looks like the primary one */
+      .btn-xs { --bs-btn-padding-y: 0.125rem; --bs-btn-padding-x: 0.25rem; --bs-btn-font-size: 0.75rem; }
+      main p > .btn { margin-block: 0.2rem; }
+      $fills: (
+        "primary": ($brand-teal-dark, $brand-smoke),
+        "secondary": ($brand-teal-light, $brand-ink),
+        "tertiary": ($brand-mist, $brand-ink)
+      );
+      $colors: ("primary": $primary, "secondary": $secondary, "tertiary": $tertiary, "success": $success, "info": $info, "warning": $warning, "danger": $danger);
+      @each $name, $color in $colors {
+        $tone: map-get($fills, $name);
+        $fill: if($tone, nth($tone, 1), $color);
+        $text: if($tone, nth($tone, 2), color-contrast($color));
+        $plain: if($name == "primary", ', main .btn:not([class*="btn-outline-"], .btn-secondary, .btn-tertiary, .btn-success, .btn-info, .btn-warning, .btn-danger, .btn-light, .btn-dark, .btn-link)', "");
+        main .btn-#{$name}#{$plain} {
+          @each $state, $shade in ("": 0%, "hover-": 5%, "active-": 10%, "disabled-": 0%) {
+            --bs-btn-#{$state}color: #{$text};
+            --bs-btn-#{$state}bg: #{darken($fill, $shade)};
+            --bs-btn-#{$state}border-color: #{darken($fill, $shade)};
+          }
+        }
+        .badge#{if($name == "primary", ':not([class*="bg-"])', ".badge-#{$name}")} {
+          color: $text;
+          font-weight: 400;
+          background-color: $fill;
+          border-radius: $border-radius;
+        }
+        .alert.alert-#{$name} {
+          color: $body-color;
+          background-color: mix($body-bg, $color, 85%);
+          border-color: mix($body-bg, $color, 60%);
+        }
+      }
+      /* Buttons and cards rest on a soft shadow, which flattens on hover as if they are pressed into the page */
+      $shadow: rgba(60, 64, 67, 0.3) 0 1px 2px, rgba(60, 64, 67, 0.15) 0 2px 6px 2px;
+      $shadow-low: rgba(60, 64, 67, 0.3) 0 1px 2px, rgba(60, 64, 67, 0.15) 0 1px 3px 1px;
+      @if $dark {
+        $shadow: rgba(0, 0, 0, 0.5) 0 1px 2px, rgba(0, 0, 0, 0.35) 0 2px 6px 2px;
+        $shadow-low: rgba(0, 0, 0, 0.5) 0 1px 2px, rgba(0, 0, 0, 0.35) 0 1px 3px 1px;
+      }
+      main .btn:not([class*="btn-outline-"], .btn-link), .quarto-listing .card {
+        box-shadow: $shadow;
+        transition: box-shadow 0.15s ease, color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+        &:hover { box-shadow: $shadow-low; }
+      }
+      /* Outline buttons that would be too faint */
+      main .btn-outline-dark { @include button-outline-variant($body-color, $body-bg); }
+      main .btn-outline-secondary { --bs-btn-color: #{if($dark, $secondary, $body-color)}; }
+      .btn a, .badge a { color: inherit !important; text-decoration: none; }
+      @each $name, $color in map-merge($colors, ("light": $gray-500, "dark": $body-color)) {
+        .list-group-item-#{$name}:not(.active) {
+          --bs-list-group-color: #{$body-color};
+          --bs-list-group-bg: #{mix($body-bg, $color, 85%)};
+          --bs-list-group-border-color: #{$border-color};
+          --bs-list-group-action-hover-bg: #{mix($body-bg, $color, 75%)};
+        }
+      }
+
+      /* Tabs underlined in teal above an outlined panel */
+      $tab-line: rgba($primary, 0.35);
+      .panel-tabset > .nav-tabs {
+        --bs-nav-tabs-border-color: #{$tab-line};
+        --bs-nav-tabs-link-hover-border-color: transparent transparent #{$secondary};
+        --bs-nav-tabs-link-active-color: #{if($dark, $brand-mist, $brand-ink)};
+        --bs-nav-tabs-link-active-bg: #{if($dark, $brand-lagoon, $brand-mist)};
+        --bs-nav-tabs-link-active-border-color: transparent transparent #{$primary};
+        .nav-link { border-bottom-width: 2px; }
+        .nav-link:not(.active) { background-color: if($dark, $brand-slate, $brand-mist-light); }
+      }
+      .panel-tabset > .tab-content {
+        padding: 1rem 1.25rem 0.25rem;
+        background-color: $body-bg;
+        border: 1px solid $tab-line;
+        border-top: 0;
+      }
+
+      /* Callouts show their type in the header tint, with a neutral border and icons in the text color */
+      div.callout.callout.callout { background-color: $body-bg; border-color: $border-color; border-radius: $border-radius; }
+      $callout-icons: (
+        "note": (16, '<path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/>'),
+        "tip": (12, '<path d="M272 384c9.6-31.9 29.5-59.1 49.2-86.2l0 0c5.2-7.1 10.4-14.2 15.4-21.4c19.8-28.5 31.4-63 31.4-100.3C368 78.8 289.2 0 192 0S16 78.8 16 176c0 37.3 11.6 71.9 31.4 100.3c5 7.2 10.2 14.3 15.4 21.4l0 0c19.8 27.1 39.7 54.4 49.2 86.2H272zM192 512c44.2 0 80-35.8 80-80V416H112v16c0 44.2 35.8 80 80 80zM112 176c0 8.8-7.2 16-16 16s-16-7.2-16-16c0-61.9 50.1-112 112-112c8.8 0 16 7.2 16 16s-7.2 16-16 16c-44.2 0-80 35.8-80 80z"/>'),
+        "warning": (16, '<path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm0-384c13.3 0 24 10.7 24 24V264c0 13.3-10.7 24-24 24s-24-10.7-24-24V152c0-13.3 10.7-24 24-24zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/>'),
+        "caution": (16, '<path d="M256 32c14.2 0 27.3 7.5 34.5 19.8l216 368c7.3 12.4 7.3 27.7 .2 40.1S486.3 480 472 480H40c-14.3 0-27.6-7.7-34.7-20.1s-7-27.8 .2-40.1l216-368C228.7 39.5 241.8 32 256 32zm0 128c-13.3 0-24 10.7-24 24V296c0 13.3 10.7 24 24 24s24-10.7 24-24V184c0-13.3-10.7-24-24-24zm32 224a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/>'),
+        "important": (16, '<path fill-rule="evenodd" d="M64 0h384a64 64 0 0 1 64 64v384a64 64 0 0 1-64 64H64a64 64 0 0 1-64-64V64A64 64 0 0 1 64 0zM256 112a32 32 0 0 1 32 32v128a32 32 0 0 1-64 0V144a32 32 0 0 1 32-32zM256 336a40 40 0 1 1 0 80a40 40 0 1 1 0-80z"/>')
+      );
+      @each $name, $icon in $callout-icons {
+        div.callout-#{$name}.callout .callout-icon::before {
+          background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" height="16" width="#{nth($icon, 1)}" fill="#{colorToRGB($body-color)}" viewBox="0 0 #{nth($icon, 1) * 32} 512">#{nth($icon, 2)}</svg>');
+        }
+      }
+      @each $name, $color in ("note": $callout-color-note, "tip": $callout-color-tip, "important": $callout-color-important, "caution": $callout-color-caution, "warning": $callout-color-warning) {
+        div.callout-#{$name}.callout.callout-style-default > .callout-header { background-color: mix($color, $body-bg, 20%); }
+      }
+      /* Same icon spacing as the other types, the selector matches the exception made by Quarto */
+      .callout.callout-style-default.callout-caution:not(.no-icon) div.callout-icon-container { padding: 0.1em 0.35em 0 0; }
+
+      /* Code blocks without a language look like the others */
+      pre:not(.sourceCode) {
+        padding: 0.4em;
+        background-color: if($dark, $brand-trench, $brand-smoke);
+        border-radius: $border-radius;
+      }
+
+      /* Quarto ignores code-overflow in a brand */
+      main pre > code, main pre > code.sourceCode { white-space: pre-wrap; overflow-wrap: anywhere; }
+      pre.numberSource code > span {
+        margin-right: -4em;
+        padding-left: 4em;
+        text-indent: -4em;
+        > a:first-child::before { text-indent: 0; }
+      }
+
+      /* Filename bar in one piece with the code below it */
+      main .code-with-filename .code-with-filename-file[class] {
+        background-color: $navbar-bg;
+        border: 0;
+        pre { padding: 0.15em 0; color: $body-color; background-color: transparent; }
+      }
+
+      @if $dark { .progress { --bs-progress-bg: #{$brand-slate}; } }
+      .card { --bs-card-cap-bg: #{if($dark, $brand-slate, $brand-mist-light)}; }
+
+      /* Mermaid sets its own gray behind arrow labels */
+      .labelBkg, .edgeLabel p { background-color: $body-bg !important; }
+
+      /* Graphviz diagrams in the text color without a background, except for shapes with their own fill */
+      svg > .graph {
+        > polygon[fill="white"] { fill: none; }
+        [stroke="black"] { stroke: $body-color; }
+        .edge [fill="black"], text:not([fill]) { fill: $body-color; }
+        :is(.node, .cluster):has(> [fill]:not([fill="none"], text)) text:not([fill]) { fill: $brand-ink; }
+      }
+
+      /* Inline backgrounds are picked against light mode text */
+      main [style*="background-color"] { color: $brand-ink; }
+
+      /* Code blocks inside lists and tables have no inline code background */
+      pre.sourceCode code.sourceCode { background-color: transparent; }
+
+      /* Wide content stays inside its box on small screens */
+      .grid > * { min-width: 0; }
+      .math.display { display: block; overflow: auto hidden; }
+      main p:has(> .math.inline) { overflow: auto hidden; }
+      main .table code { overflow-wrap: anywhere; }
+  quarto:
+    format:
+      html:
+        title-block-banner: true
+        fig-align: left
+        highlight-style:
+          light: arrow
+          dark: nord
+      revealjs:
+        # Quarto would otherwise use the small logo here
+        logo:
+          light: tealium
+          dark: tealium-dark
+        width: 1280
+        height: 720
+        fontsize: 27px
+        # Quarto reads this from a brand only in camel case. Documents use the usual name with a hyphen
+        slideNumber: true
+        title-slide-attributes:
+          data-background-color: "#37757d"
+        revealjs-plugins:
+          - tealium
+      dashboard:
+        logo:
+          light: tealium
+          dark: tealium-dark
+      typst:
+        logo:
+          light: tealium
+          dark: tealium-dark

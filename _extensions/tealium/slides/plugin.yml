@@ -1,0 +1,3 @@
+name: tealium
+script: tealium.js
+stylesheet: slides.css

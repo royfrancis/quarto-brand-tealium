@@ -1,0 +1,162 @@
+/* Dotted page */
+body.reveal-viewport {
+  background: radial-gradient(var(--brand-teal-light) 0.65px, #f5f9f9 0.65px) 0 0 / 13px 13px;
+}
+
+/* Teal cover, darker towards the logo. Skipped when a deck sets its own cover color, and a cover image gets a teal tint and the same shade behind the logo */
+.reveal:has(#title-slide[data-background-color="#37757d"]) :is(.backgrounds, .pdf-page:first-child, .scroll-page:first-child .scroll-page-content) > .slide-background:first-child {
+  background-image: linear-gradient(var(--brand-lagoon), transparent 60%), radial-gradient(rgb(166 203 207 / 0.35) 0.65px, transparent 0.65px);
+  background-size: auto, 13px 13px;
+}
+.reveal:has(#title-slide[data-background-color="#37757d"][data-background-image]) :is(.backgrounds, .pdf-page:first-child, .scroll-page:first-child .scroll-page-content) > .slide-background:first-child .slide-background-content::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(23 59 65 / 0.7), transparent 30%), rgb(76 151 159 / 0.35);
+}
+
+/* Cover card with a teal edge and the binary digits of the web title block */
+.reveal .slides #title-slide[data-background-color="#37757d"] {
+  left: 0;
+  right: 0;
+  box-sizing: border-box;
+  width: fit-content;
+  min-width: 62%;
+  max-width: 85%;
+  margin-inline: auto;
+  padding: 2.2em 3.5em 2.2em 3em;
+  color: var(--brand-ink);
+  text-align: left;
+  background: #eaf2f3 url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="880" height="242"><g fill="none" stroke="rgb(76, 151, 159)" stroke-opacity="0.28"><path opacity=".3" stroke-width=".8" d="M9.9 30.5h1.2v5M9.9 96.5h1.2v5M9.9 140.5h1.2v5M11 184.5a1.5 2.5 0 1 0 .1 0zM31.9 52.5h1.2v5M31.9 74.5h1.2v5M33 118.5a1.5 2.5 0 1 0 .1 0zM31.9 184.5h1.2v5M53.9 8.5h1.2v5M55 30.5a1.5 2.5 0 1 0 .1 0zM55 52.5a1.5 2.5 0 1 0 .1 0zM53.9 118.5h1.2v5M53.9 184.5h1.2v5M77 52.5a1.5 2.5 0 1 0 .1 0zM77 206.5a1.5 2.5 0 1 0 .1 0zM99 30.5a1.5 2.5 0 1 0 .1 0zM97.9 52.5h1.2v5M99 74.5a1.5 2.5 0 1 0 .1 0zM97.9 96.5h1.2v5M99 140.5a1.5 2.5 0 1 0 .1 0zM97.9 228.5h1.2v5M119.9 52.5h1.2v5M121 74.5a1.5 2.5 0 1 0 .1 0zM119.9 96.5h1.2v5M121 118.5a1.5 2.5 0 1 0 .1 0zM121 228.5a1.5 2.5 0 1 0 .1 0zM141.9 52.5h1.2v5M141.9 96.5h1.2v5M141.9 118.5h1.2v5M141.9 140.5h1.2v5M143 162.5a1.5 2.5 0 1 0 .1 0zM141.9 206.5h1.2v5M143 228.5a1.5 2.5 0 1 0 .1 0zM163.9 74.5h1.2v5M163.9 96.5h1.2v5M163.9 140.5h1.2v5"/><path opacity=".3" stroke-width="1" d="M185.5 7.5h1.8v7M187 95.5a2.1 3.5 0 1 0 .1 0zM185.5 227.5h1.8v7M207.5 7.5h1.8v7M209 29.5a2.1 3.5 0 1 0 .1 0zM207.5 95.5h1.8v7M209 117.5a2.1 3.5 0 1 0 .1 0zM209 183.5a2.1 3.5 0 1 0 .1 0zM209 205.5a2.1 3.5 0 1 0 .1 0zM231 29.5a2.1 3.5 0 1 0 .1 0zM231 73.5a2.1 3.5 0 1 0 .1 0zM229.5 117.5h1.8v7M229.5 227.5h1.8v7M251.5 95.5h1.8v7M251.5 117.5h1.8v7M253 139.5a2.1 3.5 0 1 0 .1 0zM253 161.5a2.1 3.5 0 1 0 .1 0zM251.5 227.5h1.8v7M273.5 7.5h1.8v7M275 51.5a2.1 3.5 0 1 0 .1 0zM275 73.5a2.1 3.5 0 1 0 .1 0zM273.5 117.5h1.8v7M275 161.5a2.1 3.5 0 1 0 .1 0zM275 205.5a2.1 3.5 0 1 0 .1 0zM297 7.5a2.1 3.5 0 1 0 .1 0zM297 95.5a2.1 3.5 0 1 0 .1 0zM295.5 139.5h1.8v7M295.5 161.5h1.8v7M319 95.5a2.1 3.5 0 1 0 .1 0zM317.5 117.5h1.8v7M317.5 161.5h1.8v7M319 183.5a2.1 3.5 0 1 0 .1 0zM319 205.5a2.1 3.5 0 1 0 .1 0zM339.5 29.5h1.8v7M339.5 73.5h1.8v7M341 139.5a2.1 3.5 0 1 0 .1 0z"/><path opacity=".3" stroke-width="1.1" d="M363 50.5a2.7 4.5 0 1 0 .1 0zM363 94.5a2.7 4.5 0 1 0 .1 0zM361 116.5h2.2v9M361 138.5h2.2v9M361 182.5h2.2v9M361 204.5h2.2v9M383 6.5h2.2v9M383 138.5h2.2v9M383 160.5h2.2v9M383 204.5h2.2v9M405 28.5h2.2v9M407 72.5a2.7 4.5 0 1 0 .1 0zM407 116.5a2.7 4.5 0 1 0 .1 0zM405 138.5h2.2v9M405 204.5h2.2v9M405 226.5h2.2v9M429 72.5a2.7 4.5 0 1 0 .1 0zM449 28.5h2.2v9M449 182.5h2.2v9M471 50.5h2.2v9M471 94.5h2.2v9M473 160.5a2.7 4.5 0 1 0 .1 0zM493 138.5h2.2v9M495 204.5a2.7 4.5 0 1 0 .1 0zM495 226.5a2.7 4.5 0 1 0 .1 0zM515 72.5h2.2v9"/><path opacity=".3" stroke-width="1.2" d="M558.6 93.5h2.8v11"/><path opacity=".6" stroke-width=".8" d="M165 118.5a1.5 2.5 0 1 0 .1 0z"/><path opacity=".6" stroke-width="1" d="M209 51.5a2.1 3.5 0 1 0 .1 0zM231 51.5a2.1 3.5 0 1 0 .1 0zM231 183.5a2.1 3.5 0 1 0 .1 0zM253 7.5a2.1 3.5 0 1 0 .1 0zM251.5 29.5h1.8v7M253 205.5a2.1 3.5 0 1 0 .1 0zM273.5 95.5h1.8v7M273.5 227.5h1.8v7M319 7.5a2.1 3.5 0 1 0 .1 0zM319 29.5a2.1 3.5 0 1 0 .1 0zM317.5 51.5h1.8v7M319 73.5a2.1 3.5 0 1 0 .1 0zM339.5 161.5h1.8v7M339.5 183.5h1.8v7M341 205.5a2.1 3.5 0 1 0 .1 0z"/><path opacity=".6" stroke-width="1.1" d="M361 6.5h2.2v9M361 160.5h2.2v9M383 50.5h2.2v9M383 72.5h2.2v9M385 94.5a2.7 4.5 0 1 0 .1 0zM385 116.5a2.7 4.5 0 1 0 .1 0zM405 50.5h2.2v9M407 160.5a2.7 4.5 0 1 0 .1 0zM405 182.5h2.2v9M429 6.5a2.7 4.5 0 1 0 .1 0zM429 28.5a2.7 4.5 0 1 0 .1 0zM429 94.5a2.7 4.5 0 1 0 .1 0zM429 116.5a2.7 4.5 0 1 0 .1 0zM429 138.5a2.7 4.5 0 1 0 .1 0zM429 160.5a2.7 4.5 0 1 0 .1 0zM451 6.5a2.7 4.5 0 1 0 .1 0zM449 50.5h2.2v9M451 94.5a2.7 4.5 0 1 0 .1 0zM449 116.5h2.2v9M451 138.5a2.7 4.5 0 1 0 .1 0zM449 160.5h2.2v9M449 204.5h2.2v9M449 226.5h2.2v9M473 6.5a2.7 4.5 0 1 0 .1 0zM473 28.5a2.7 4.5 0 1 0 .1 0zM473 72.5a2.7 4.5 0 1 0 .1 0zM473 116.5a2.7 4.5 0 1 0 .1 0zM471 138.5h2.2v9M473 182.5a2.7 4.5 0 1 0 .1 0zM473 204.5a2.7 4.5 0 1 0 .1 0zM493 6.5h2.2v9M493 50.5h2.2v9M493 72.5h2.2v9M495 94.5a2.7 4.5 0 1 0 .1 0zM495 116.5a2.7 4.5 0 1 0 .1 0zM493 160.5h2.2v9M493 182.5h2.2v9M515 6.5h2.2v9M517 28.5a2.7 4.5 0 1 0 .1 0zM515 50.5h2.2v9M517 94.5a2.7 4.5 0 1 0 .1 0zM517 116.5a2.7 4.5 0 1 0 .1 0zM517 138.5a2.7 4.5 0 1 0 .1 0zM517 160.5a2.7 4.5 0 1 0 .1 0zM515 226.5h2.2v9"/><path opacity=".6" stroke-width="1.2" d="M539 5.5a3.3 5.5 0 1 0 .1 0zM536.6 27.5h2.8v11M536.6 71.5h2.8v11M539 93.5a3.3 5.5 0 1 0 .1 0zM536.6 115.5h2.8v11M536.6 137.5h2.8v11M539 159.5a3.3 5.5 0 1 0 .1 0zM539 181.5a3.3 5.5 0 1 0 .1 0zM536.6 225.5h2.8v11M558.6 5.5h2.8v11M561 27.5a3.3 5.5 0 1 0 .1 0zM558.6 49.5h2.8v11M558.6 71.5h2.8v11M561 137.5a3.3 5.5 0 1 0 .1 0zM558.6 159.5h2.8v11M558.6 181.5h2.8v11M558.6 225.5h2.8v11M583 5.5a3.3 5.5 0 1 0 .1 0zM580.6 27.5h2.8v11M583 93.5a3.3 5.5 0 1 0 .1 0zM580.6 137.5h2.8v11M583 159.5a3.3 5.5 0 1 0 .1 0zM580.6 203.5h2.8v11M580.6 225.5h2.8v11M605 5.5a3.3 5.5 0 1 0 .1 0zM605 27.5a3.3 5.5 0 1 0 .1 0zM602.6 49.5h2.8v11M605 71.5a3.3 5.5 0 1 0 .1 0zM602.6 93.5h2.8v11M602.6 115.5h2.8v11M605 137.5a3.3 5.5 0 1 0 .1 0zM605 159.5a3.3 5.5 0 1 0 .1 0zM602.6 181.5h2.8v11M605 203.5a3.3 5.5 0 1 0 .1 0zM605 225.5a3.3 5.5 0 1 0 .1 0zM627 5.5a3.3 5.5 0 1 0 .1 0zM624.6 49.5h2.8v11M624.6 71.5h2.8v11M627 93.5a3.3 5.5 0 1 0 .1 0zM624.6 115.5h2.8v11M624.6 159.5h2.8v11M646.6 5.5h2.8v11M646.6 27.5h2.8v11M646.6 49.5h2.8v11M649 71.5a3.3 5.5 0 1 0 .1 0zM649 93.5a3.3 5.5 0 1 0 .1 0zM646.6 115.5h2.8v11M649 137.5a3.3 5.5 0 1 0 .1 0zM649 159.5a3.3 5.5 0 1 0 .1 0zM649 181.5a3.3 5.5 0 1 0 .1 0zM646.6 203.5h2.8v11M671 71.5a3.3 5.5 0 1 0 .1 0zM671 93.5a3.3 5.5 0 1 0 .1 0zM668.6 115.5h2.8v11M668.6 159.5h2.8v11M671 181.5a3.3 5.5 0 1 0 .1 0zM668.6 225.5h2.8v11M693 49.5a3.3 5.5 0 1 0 .1 0zM690.6 93.5h2.8v11M693 115.5a3.3 5.5 0 1 0 .1 0zM690.6 137.5h2.8v11M693 203.5a3.3 5.5 0 1 0 .1 0z"/><path opacity=".6" stroke-width="1.4" d="M712.1 4.5h3.2v13M712.1 26.5h3.2v13M712.1 92.5h3.2v13M712.1 136.5h3.2v13M715 180.5a3.9 6.5 0 1 0 .1 0zM715 202.5a3.9 6.5 0 1 0 .1 0zM715 224.5a3.9 6.5 0 1 0 .1 0zM734.1 4.5h3.2v13M734.1 26.5h3.2v13M737 70.5a3.9 6.5 0 1 0 .1 0zM734.1 92.5h3.2v13M737 136.5a3.9 6.5 0 1 0 .1 0zM734.1 158.5h3.2v13M734.1 180.5h3.2v13M734.1 224.5h3.2v13M759 70.5a3.9 6.5 0 1 0 .1 0zM756.1 92.5h3.2v13M756.1 158.5h3.2v13M759 224.5a3.9 6.5 0 1 0 .1 0zM781 26.5a3.9 6.5 0 1 0 .1 0zM778.1 70.5h3.2v13M781 114.5a3.9 6.5 0 1 0 .1 0zM778.1 136.5h3.2v13M781 202.5a3.9 6.5 0 1 0 .1 0zM800.1 92.5h3.2v13M800.1 114.5h3.2v13M803 224.5a3.9 6.5 0 1 0 .1 0zM825 114.5a3.9 6.5 0 1 0 .1 0zM825 158.5a3.9 6.5 0 1 0 .1 0zM822.1 180.5h3.2v13M825 224.5a3.9 6.5 0 1 0 .1 0zM847 92.5a3.9 6.5 0 1 0 .1 0zM847 136.5a3.9 6.5 0 1 0 .1 0zM844.1 202.5h3.2v13M847 224.5a3.9 6.5 0 1 0 .1 0zM869 26.5a3.9 6.5 0 1 0 .1 0zM866.1 48.5h3.2v13M866.1 136.5h3.2v13"/><path opacity="1" stroke-width="1.2" d="M583 49.5a3.3 5.5 0 1 0 .1 0zM580.6 71.5h2.8v11M583 115.5a3.3 5.5 0 1 0 .1 0zM583 181.5a3.3 5.5 0 1 0 .1 0zM624.6 27.5h2.8v11M624.6 137.5h2.8v11M627 181.5a3.3 5.5 0 1 0 .1 0zM624.6 203.5h2.8v11M627 225.5a3.3 5.5 0 1 0 .1 0zM646.6 225.5h2.8v11M668.6 5.5h2.8v11M671 27.5a3.3 5.5 0 1 0 .1 0zM668.6 49.5h2.8v11M668.6 137.5h2.8v11M671 203.5a3.3 5.5 0 1 0 .1 0zM690.6 5.5h2.8v11M690.6 27.5h2.8v11M693 71.5a3.3 5.5 0 1 0 .1 0zM693 159.5a3.3 5.5 0 1 0 .1 0zM690.6 181.5h2.8v11M690.6 225.5h2.8v11"/><path opacity="1" stroke-width="1.4" d="M715 48.5a3.9 6.5 0 1 0 .1 0zM715 70.5a3.9 6.5 0 1 0 .1 0zM715 114.5a3.9 6.5 0 1 0 .1 0zM715 158.5a3.9 6.5 0 1 0 .1 0zM734.1 48.5h3.2v13M734.1 114.5h3.2v13M734.1 202.5h3.2v13M756.1 4.5h3.2v13M756.1 26.5h3.2v13M756.1 48.5h3.2v13M759 114.5a3.9 6.5 0 1 0 .1 0zM756.1 136.5h3.2v13M756.1 180.5h3.2v13M759 202.5a3.9 6.5 0 1 0 .1 0zM778.1 4.5h3.2v13M778.1 48.5h3.2v13M778.1 92.5h3.2v13M778.1 158.5h3.2v13M778.1 180.5h3.2v13M778.1 224.5h3.2v13M800.1 4.5h3.2v13M800.1 26.5h3.2v13M800.1 48.5h3.2v13M803 70.5a3.9 6.5 0 1 0 .1 0zM803 136.5a3.9 6.5 0 1 0 .1 0zM800.1 158.5h3.2v13M803 180.5a3.9 6.5 0 1 0 .1 0zM800.1 202.5h3.2v13M825 4.5a3.9 6.5 0 1 0 .1 0zM822.1 26.5h3.2v13M822.1 48.5h3.2v13M822.1 70.5h3.2v13M822.1 92.5h3.2v13M825 136.5a3.9 6.5 0 1 0 .1 0zM825 202.5a3.9 6.5 0 1 0 .1 0zM847 4.5a3.9 6.5 0 1 0 .1 0zM847 26.5a3.9 6.5 0 1 0 .1 0zM844.1 48.5h3.2v13M844.1 70.5h3.2v13M847 114.5a3.9 6.5 0 1 0 .1 0zM844.1 158.5h3.2v13M847 180.5a3.9 6.5 0 1 0 .1 0zM869 4.5a3.9 6.5 0 1 0 .1 0zM866.1 70.5h3.2v13M866.1 92.5h3.2v13M866.1 114.5h3.2v13M869 158.5a3.9 6.5 0 1 0 .1 0zM866.1 180.5h3.2v13M869 202.5a3.9 6.5 0 1 0 .1 0zM866.1 224.5h3.2v13"/></g></svg>') right top repeat-y;
+  border-left: 0.45rem solid var(--brand-teal);
+  box-shadow: rgb(0 0 0 / 0.16) 0 3px 6px, rgb(0 0 0 / 0.23) 0 3px 6px;
+  :is(h1, p, div) { margin: 0; color: inherit; text-align: left; }
+  .title { font-size: 2.2em; font-weight: 700; line-height: 1.1; }
+  .subtitle { margin-top: 0.35em; font-size: 1.424em; line-height: 1.2; }
+  .quarto-title-authors { display: block; }
+  .quarto-title-author { padding: 0; }
+  :is(.author, .institute, .quarto-title-author-name) { font-size: 1.266em; }
+  .quarto-title-affiliation { font-size: 1.125em; }
+  .date { margin-top: 0.3em; color: var(--brand-steel); font-size: 1.125em; }
+  /* Short rule between the title and the lines below it */
+  :is(.title, .subtitle) + :not(.subtitle) { margin-top: 1.4em; }
+  :is(.title, .subtitle) + :not(.subtitle)::before { content: ""; display: block; width: 3rem; height: 0.2rem; margin-bottom: 0.8em; background: var(--brand-teal); }
+}
+
+/* The scroll view on phones sizes slides in pixels, important overrides its own */
+.reveal-viewport.reveal-scroll .reveal .slides #title-slide[data-background-color="#37757d"] {
+  width: 1150px !important;
+  height: auto !important;
+  max-width: none;
+  margin: 0;
+}
+/* The print view removes the spacing of slides and stretches them */
+html.reveal-print .reveal .slides #title-slide[data-background-color="#37757d"] {
+  left: 0 !important;
+  width: fit-content !important;
+  margin-inline: auto !important;
+  padding: 2.2em 3.5em 2.2em 3em !important;
+}
+
+.reveal {
+  --tealium-radius: 0;
+  --tealium-border: rgb(105 105 105 / 0.3);
+  --tealium-shadow: rgb(60 64 67 / 0.3) 0 1px 2px, rgb(60 64 67 / 0.15) 0 2px 6px 2px;
+  --tealium-shadow-low: rgb(60 64 67 / 0.3) 0 1px 2px, rgb(60 64 67 / 0.15) 0 1px 3px 1px;
+  --tealium-line: rgb(76 151 159 / 0.35);
+  --r-link-color-hover: #21545b; /* the default hover color is too pale on white */
+}
+
+.reveal .slides {
+  h1 { font-size: 1.802em; }
+  h2 { font-size: 1.602em; }
+  h3 { font-size: 1.424em; }
+  h4 { font-size: 1.266em; }
+  h5 { font-size: 1.125em; }
+  h6 { font-size: 1em; }
+  .largest { font-size: 2.37em; }
+  .larger { font-size: 1.778em; }
+  .large { font-size: 1.333em; }
+  .small { font-size: 0.75em; }
+  :is(span, div).smaller { font-size: 0.563em; }
+  .smallest { font-size: 0.422em; }
+  span:is(.left, .center, .right) { display: block; }
+  :is(span, div).center { text-align: center; }
+  .right { text-align: right; }
+  /* Vertical alignment. Directly on a slide or in a column, the box fills the space that the rest of the slide leaves. Nested deeper, it has a minimum height. */
+  div:is(.v-top, .v-center, .v-bottom) { display: flex; flex-direction: column; min-height: 420px; }
+  section[style*="display: block"]:has(> div:is(.v-top, .v-center, .v-bottom), > .columns > .column > div:is(.v-top, .v-center, .v-bottom)) { display: flex !important; flex-direction: column; box-sizing: border-box; height: var(--slide-height, 720px); }
+  section:has(> div:is(.v-top, .v-center, .v-bottom), > .columns > .column > div:is(.v-top, .v-center, .v-bottom)) > * { flex-shrink: 0; }
+  section > .columns:has(> .column > div:is(.v-top, .v-center, .v-bottom)) { display: flex; flex: 1 0 auto; }
+  section > .columns > .column:has(> div:is(.v-top, .v-center, .v-bottom)) { display: flex; flex-direction: column; }
+  section > div:is(.v-top, .v-center, .v-bottom), section > .columns > .column > div:is(.v-top, .v-center, .v-bottom) { flex: 1 0 auto; min-height: 0; }
+  .v-center { justify-content: center; }
+  .v-bottom { justify-content: flex-end; }
+  pre { width: auto; font-size: 0.62em; }
+  pre > code { max-height: 560px; }
+  :is(div.sourceCode, pre:not(.sourceCode)) { margin-block: 0.5em; }
+  pre:not(.sourceCode) > code { padding: 0.4em; background: var(--brand-smoke); }
+  :is(pre, code, div.sourceCode) { border: 0; border-radius: var(--tealium-radius); }
+  kbd { font-size: 0.75em; padding: 0.1em 0.4em; }
+  table { font-size: 0.8em; background: var(--brand-white); }
+  :is(th, td) { vertical-align: middle; }
+  blockquote {
+    width: auto;
+    padding: 0.5rem 1.25rem;
+    color: var(--brand-ink);
+    font-size: inherit;
+    font-style: normal;
+    background: var(--brand-mist-light);
+    border-left: 0.25rem solid var(--brand-teal);
+    border-radius: var(--tealium-radius);
+    box-shadow: none;
+  }
+  :is(.btn, .badge) { display: inline-block; color: var(--brand-smoke); background: var(--brand-teal-dark); border-radius: var(--tealium-radius); }
+  .btn { padding: 0.35em 0.75em; line-height: 1.2; box-shadow: var(--tealium-shadow); transition: box-shadow 0.15s ease; }
+  .btn:hover { box-shadow: var(--tealium-shadow-low); }
+  .badge { padding: 0.05em 0.4em; font-size: 0.8em; }
+  :is(.btn, .badge) a { color: inherit; text-decoration: none; }
+  :is(.btn-secondary, .badge-secondary) { color: var(--brand-ink); background: var(--brand-teal-light); }
+  :is(.btn-tertiary, .badge-tertiary) { color: var(--brand-ink); background: var(--brand-mist); }
+  [style*="background-color"] { color: var(--brand-ink); }
+
+  /* Tabs underlined in teal above an outlined panel. The line is drawn inside the tab bar, so the tab underline sits on it */
+  .panel-tabset .panel-tabset-tabby { margin-bottom: 0; }
+  .panel-tabset [role="tablist"] { display: flex; flex-wrap: wrap; align-items: flex-end; margin: 0; border-bottom: 0; box-shadow: inset 0 -1px 0 var(--tealium-line); }
+  .panel-tabset [role="tablist"] li { margin: 0; }
+  .panel-tabset [role="tab"] { display: block; margin-bottom: 0; color: var(--brand-teal-deep); background: var(--brand-mist-light); border: 0; border-bottom: 2px solid transparent; border-radius: var(--tealium-radius); }
+  .panel-tabset [role="tab"]:hover { border-bottom-color: var(--brand-teal-light); }
+  .panel-tabset [role="tab"][aria-selected="true"] { color: var(--brand-ink); background: var(--brand-mist); border: 0; border-bottom: 2px solid var(--brand-teal); }
+  .panel-tabset .tab-content { margin: 0; padding: 0.5em 1em 0.1em; background: var(--brand-white); border: 1px solid var(--tealium-line); border-top: 0; }
+
+  /* Callouts show their type in the header tint */
+  .callout-note { --type: var(--brand-teal); }
+  .callout-tip { --type: var(--brand-sage); }
+  .callout-important { --type: var(--brand-berry); }
+  .callout-caution { --type: var(--brand-rust); }
+  .callout-warning { --type: var(--brand-gold); }
+  .callout.callout:is(.callout-style-default, .callout-style-simple) { background: var(--brand-white); border: 1px solid var(--tealium-border); border-radius: var(--tealium-radius); }
+  .callout.callout-style-default div.callout-title.callout-title { background: color-mix(in srgb, var(--type) 20%, white); }
+  .callout.callout-note .callout-icon::before { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" fill="rgb(28, 40, 51)" viewBox="0 0 512 512"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg>'); }
+  .callout.callout-tip .callout-icon::before { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" height="16" width="12" fill="rgb(28, 40, 51)" viewBox="0 0 384 512"><path d="M272 384c9.6-31.9 29.5-59.1 49.2-86.2l0 0c5.2-7.1 10.4-14.2 15.4-21.4c19.8-28.5 31.4-63 31.4-100.3C368 78.8 289.2 0 192 0S16 78.8 16 176c0 37.3 11.6 71.9 31.4 100.3c5 7.2 10.2 14.3 15.4 21.4l0 0c19.8 27.1 39.7 54.4 49.2 86.2H272zM192 512c44.2 0 80-35.8 80-80V416H112v16c0 44.2 35.8 80 80 80zM112 176c0 8.8-7.2 16-16 16s-16-7.2-16-16c0-61.9 50.1-112 112-112c8.8 0 16 7.2 16 16s-7.2 16-16 16c-44.2 0-80 35.8-80 80z"/></svg>'); }
+  .callout.callout-warning .callout-icon::before { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" fill="rgb(28, 40, 51)" viewBox="0 0 512 512"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm0-384c13.3 0 24 10.7 24 24V264c0 13.3-10.7 24-24 24s-24-10.7-24-24V152c0-13.3 10.7-24 24-24zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/></svg>'); }
+  .callout.callout-caution .callout-icon::before { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" fill="rgb(28, 40, 51)" viewBox="0 0 512 512"><path d="M256 32c14.2 0 27.3 7.5 34.5 19.8l216 368c7.3 12.4 7.3 27.7 .2 40.1S486.3 480 472 480H40c-14.3 0-27.6-7.7-34.7-20.1s-7-27.8 .2-40.1l216-368C228.7 39.5 241.8 32 256 32zm0 128c-13.3 0-24 10.7-24 24V296c0 13.3 10.7 24 24 24s24-10.7 24-24V184c0-13.3-10.7-24-24-24zm32 224a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></svg>'); }
+  .callout.callout-important .callout-icon::before { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" fill="rgb(28, 40, 51)" viewBox="0 0 512 512"><path fill-rule="evenodd" d="M64 0h384a64 64 0 0 1 64 64v384a64 64 0 0 1-64 64H64a64 64 0 0 1-64-64V64A64 64 0 0 1 64 0zM256 112a32 32 0 0 1 32 32v128a32 32 0 0 1-64 0V144a32 32 0 0 1 32-32zM256 336a40 40 0 1 1 0 80a40 40 0 1 1 0-80z"/></svg>'); }
+}
+
+/* Brand logo above the slide content, which leaves the bottom corner to the slide number. A logo set by the deck keeps the Quarto position */
+.reveal .slide-logo[src*="assets/tealium"] {
+  inset: 10px 12px auto auto;
+  height: 25px;
+  margin: 0;
+}
+.reveal.has-logo:has(.slide-logo[src*="assets/tealium"]) .slide-number { inset: auto 10px 10px auto; }
+.reveal .slide-number { font-family: var(--r-main-font); }
+.reveal .slide-number a { text-decoration: none; }
+/* Light controls and white lettering on dark slides */
+.reveal.has-dark-background :is(.footer, .slide-number, .slide-number a) { color: rgb(255 255 255 / 0.75) !important; }
+.reveal.has-dark-background .slide-menu-button { filter: brightness(0) invert(0.85); }
+.reveal.has-dark-background .slide-logo[src$="assets/tealium.svg"] { content: url('data:image/svg+xml,<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 658.64 179.25"> <defs> <style> .cls-1 { fill: %234c979f; } .cls-2 { fill: %23ffffff; } .cls-3 { fill: %23a6cbcf; } </style> </defs> <g> <path class="cls-2" d="M214.82,41.06h73.09v11.43h-29.67v83.84h-13.61V52.49h-29.81v-11.43Z"/> <path class="cls-2" d="M312.4,137.28c-6.53,0-12.32-1.52-17.35-4.56-5.04-3.04-8.98-7.23-11.84-12.59-2.86-5.35-4.29-11.48-4.29-18.37s1.41-12.52,4.22-17.69c2.81-5.17,6.69-9.25,11.64-12.25,4.94-2.99,10.55-4.49,16.81-4.49s11.98,1.38,16.88,4.15c4.9,2.77,8.71,6.62,11.43,11.57,2.72,4.95,4.04,10.64,3.95,17.08,0,1.09-.05,2.2-.14,3.33-.09,1.14-.23,2.38-.41,3.74h-50.36c.27,3.63,1.29,6.83,3.06,9.59,1.77,2.77,4.04,4.92,6.81,6.46,2.77,1.54,5.92,2.31,9.46,2.31,4.54,0,8.48-.88,11.84-2.65,3.36-1.77,5.72-4.15,7.08-7.14l11.16,3.95c-2.72,5.54-6.69,9.85-11.91,12.93-5.22,3.09-11.23,4.63-18.03,4.63ZM329.82,96.18c0-3.27-.82-6.21-2.45-8.85-1.63-2.63-3.83-4.7-6.6-6.19-2.77-1.5-5.88-2.25-9.32-2.25-3.09,0-5.92.75-8.51,2.25s-4.76,3.54-6.53,6.12c-1.77,2.59-2.88,5.56-3.33,8.91h36.75Z"/> <path class="cls-2" d="M394.2,136.33l-1.09-9.94c-2.09,3.45-4.79,6.1-8.1,7.96-3.31,1.86-7.6,2.79-12.86,2.79-4.9,0-9.07-.79-12.52-2.38-3.45-1.59-6.1-3.81-7.96-6.67-1.86-2.86-2.79-6.19-2.79-10,0-5.72,2.13-10.46,6.4-14.22,4.26-3.76,10.43-6.1,18.51-7.01l19.33-2.18v-5.31c0-2.9-1.18-5.38-3.54-7.42-2.36-2.04-5.76-3.06-10.21-3.06-4.17,0-7.71.98-10.62,2.93-2.9,1.95-4.85,4.83-5.85,8.64l-11.43-4.08c1.72-5.99,5.1-10.66,10.14-14.02,5.04-3.36,11.14-5.04,18.31-5.04,8.53,0,15.02,2.13,19.46,6.4,4.44,4.27,6.67,9.89,6.67,16.88v45.73h-11.84ZM393.11,105.16l-18.65,2.31c-3.99.54-6.99,1.66-8.98,3.33-2,1.68-2.99,3.88-2.99,6.6,0,2.54.97,4.65,2.93,6.33,1.95,1.68,4.7,2.52,8.23,2.52,4.36,0,7.98-.82,10.89-2.45,2.9-1.63,5.06-3.92,6.46-6.87,1.41-2.95,2.11-6.37,2.11-10.28v-1.5Z"/> <path class="cls-2" d="M417.6,38.34h12.79v97.99h-12.79V38.34Z"/> <path class="cls-2" d="M451.63,56.3c-2.45,0-4.49-.82-6.12-2.45-1.63-1.63-2.45-3.63-2.45-5.99s.82-4.51,2.45-6.19c1.63-1.68,3.67-2.52,6.12-2.52s4.38.84,6.06,2.52c1.68,1.68,2.52,3.74,2.52,6.19s-.84,4.36-2.52,5.99c-1.68,1.63-3.7,2.45-6.06,2.45ZM445.1,68.28h12.93v68.05h-12.93v-68.05Z"/> <path class="cls-2" d="M529.61,136.33h-11.7l-.95-8.03c-2.18,2.91-4.92,5.13-8.23,6.67-3.31,1.54-7.01,2.31-11.09,2.31-5.26,0-9.85-1.11-13.75-3.33-3.9-2.22-6.92-5.49-9.05-9.8-2.13-4.31-3.2-9.68-3.2-16.13v-39.74h12.93v38.11c0,6.26,1.29,11.02,3.88,14.29s6.51,4.9,11.77,4.9,9.23-1.68,12.18-5.04c2.95-3.36,4.42-8.35,4.42-14.97v-37.29h12.79v68.05Z"/> <path class="cls-2" d="M542.27,68.28h11.71l.82,7.89c2.18-2.72,4.9-4.88,8.17-6.46,3.27-1.59,6.94-2.38,11.02-2.38,4.63,0,8.82,1.02,12.59,3.06,3.76,2.04,6.74,5.06,8.91,9.05,2.27-3.99,5.49-7.01,9.66-9.05,4.17-2.04,8.76-3.06,13.75-3.06s9.73,1.11,13.68,3.33c3.95,2.22,7.01,5.51,9.19,9.87s3.27,9.8,3.27,16.33v39.47h-12.93v-37.84c0-6.35-1.36-11.18-4.08-14.49-2.72-3.31-6.62-4.97-11.71-4.97s-9.25,1.72-12.25,5.17c-2.99,3.45-4.49,8.48-4.49,15.11v37.02h-12.93v-37.84c0-6.35-1.27-11.18-3.81-14.49-2.54-3.31-6.35-4.97-11.43-4.97s-9.19,1.72-12.04,5.17c-2.86,3.45-4.29,8.48-4.29,15.11v37.02h-12.79v-68.05Z"/> </g> <g> <path class="cls-1" d="M82.76,166.04s23.64-51.65,1.23-100.47C63.72,21.44,22.56,9.9,22.56,9.9c0,0-22.77,37.61-6.57,74.58,16.02,36.57,40.87,36.85,56.13,55.02,7.05,8.4,10.65,26.55,10.65,26.55Z"/> <path class="cls-3" d="M82.76,166.04s-12.74-43.76,14.17-77.95c27.21-34.57,65.78-40.44,65.78-40.44,0,0,13.75,49.86-29,85.75-9.23,7.75-26.98,13.87-35.34,19.19-13.24,8.41-15.61,13.45-15.61,13.45Z"/> </g> </svg>'); }
+@media (max-width: 800px) {
+  .reveal .slide-logo[src*="assets/tealium"] { height: 18px; }
+}
