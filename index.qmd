@@ -1,0 +1,74 @@
+---
+title: quarto-brand-tealium
+subtitle: "A brand extension for Quarto projects"
+format: html
+---
+
+## Features
+
+- Soft teal colors with dark slate text
+- Albert Sans for text and headings, Fira Mono for code
+- Square corners, light shadows and a dotted page
+- Binary digits on title banners and presentation covers
+- Tealium logo for websites, presentations and Typst PDFs
+- Favicon for websites
+- Light and dark mode
+- Styles for HTML documents, websites and RevealJS presentations
+- Shortcodes for the current year, date and time
+
+## Install
+
+- Requires Quarto >= 1.8.0
+- In the root of the Quarto project (a `_quarto.yml` file is required), run in the terminal:
+
+```bash
+quarto add royfrancis/quarto-brand-tealium
+```
+
+This installs the extension in the `_extensions` folder.
+
+## Usage
+
+Quarto applies the brand automatically. Remove any local `_brand.yml` from the project.
+
+To turn the brand off for a single page, add this to the page:
+
+```yaml
+brand: false
+```
+
+The Tealium logo is added to presentations, Typst PDFs and the sidebar of websites without a navbar. A navbar shows the favicon unless the website sets the wide logo, as described below. To leave the logo out:
+
+- Website: add `logo: false` under the existing `navbar` or `sidebar` in `_quarto.yml`
+- Presentation: add `logo: false` under `revealjs` in the document
+- Typst PDF: set `brand: false` in the document, which leaves out the whole brand
+
+The favicon of the brand is added to websites. Quarto also shows it in the navbar, as the small logo of the brand. To show the wide logo there instead, add this to `_quarto.yml`:
+
+```yaml
+website:
+  navbar:
+    logo:
+      light: tealium
+      dark: tealium-dark
+```
+
+To use another favicon, set `favicon` under `website`.
+
+To update the extension to the latest version, run:
+
+```bash
+quarto update royfrancis/quarto-brand-tealium
+```
+
+See the [Branding](branding.qmd) page for colors and type, and the [Report](report/index.qmd) and [Presentation](slides/index.qmd) for examples.
+
+The brand carries the look of the [tealium](https://github.com/royfrancis/tealium) course website template to any Quarto project.
+
+## Shortcodes
+
+| Shortcode | Output |
+|---|---|
+| `{{{< current_year >}}}` | Year, such as 2026 |
+| `{{{< current_date >}}}` | Date as DD-MM-YYYY |
+| `{{{< current_time >}}}` | Time as HH:MM:SS |

@@ -1,0 +1,35 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: quarto-brand-tealium
+  site-url: "https://royfrancis.github.io/quarto-brand-tealium/"
+  description: "A brand extension for Quarto projects"
+  navbar:
+    logo:
+      light: tealium
+      dark: tealium-dark
+    right:
+      - href: index.qmd
+        text: Home
+        aria-label: Home
+      - href: branding.qmd
+        text: Branding
+        aria-label: Branding
+      - href: report/index.qmd
+        text: Report
+        aria-label: Report
+      - href: slides/index.qmd
+        text: Presentation
+        aria-label: Presentation
+      - href: changelog.md
+        text: Versions
+        aria-label: Versions
+      - icon: github
+        aria-label: GitHub
+        href: https://github.com/royfrancis/quarto-brand-tealium
+  page-footer:
+    border: false
+    left: "{{< current_year >}} Roy Francis • [GPL-3.0 License](https://www.gnu.org/licenses/gpl-3.0.html)"
+    right: "Published with [Quarto](https://quarto.org/) {{< version >}}"

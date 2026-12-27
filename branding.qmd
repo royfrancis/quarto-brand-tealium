@@ -1,0 +1,288 @@
+---
+title: Brand guidelines
+subtitle: "Colors, type and digits of the Tealium theme"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    smooth-scroll: true
+    grid:
+      body-width: 900px
+    include-in-header:
+      file: assets/branding.html
+---
+
+::: {.tb-lede}
+Clear teal, square edges and a trace of code.
+:::
+
+Tealium is a brand for Quarto documents, websites and presentations. It carries over the look of [tealium](https://github.com/royfrancis/tealium), the Quarto website template for courses, and adds a dark mode.
+
+## Teals
+
+Teal is the brand color. The darker teals are for links and buttons, and the lighter ones fill surfaces.
+
+```{=html}
+<div class="tb-teals">
+<div class="tb-main tb-digits" style="--c: var(--brand-teal); --ink: var(--brand-ink)"><span class="tb-name">teal</span><span class="tb-hex">#4c979f</span><p>The brand color: rules, tab lines, the edge of the cover card and notes</p></div>
+<div class="" style="--c: var(--brand-teal-dark); --ink: var(--brand-white)"><span class="tb-name">teal-dark</span><span class="tb-hex">#37757d</span><p>Primary buttons, badges and presentation covers</p></div>
+<div class="" style="--c: var(--brand-teal-deep); --ink: var(--brand-white)"><span class="tb-name">teal-deep</span><span class="tb-hex">#2f6f77</span><p>Links and the current page in light mode</p></div>
+<div class="" style="--c: var(--brand-teal-light); --ink: var(--brand-ink)"><span class="tb-name">teal-light</span><span class="tb-hex">#a6cbcf</span><p>Secondary buttons, page dots, links in dark mode</p></div>
+<div class="" style="--c: var(--brand-mist); --ink: var(--brand-ink)"><span class="tb-name">mist</span><span class="tb-hex">#d1e5e6</span><p>Navbar and title banner in light mode</p></div>
+<div class="tb-wide" style="--c: var(--brand-mist-light); --ink: var(--brand-ink)"><span class="tb-name">mist-light</span><span class="tb-hex">#edf5f5</span><p>Blockquotes and inactive tabs in light mode, headings in dark mode</p></div>
+</div>
+```
+
+## Text and surfaces
+
+Both modes use cool neutrals with a hint of teal, never pure black.
+
+```{=html}
+<div class="tb-modes">
+<div class="tb-rows">
+<div class="" style="--c: var(--brand-frost); --ink: var(--brand-ink)"><span class="tb-name">frost</span><span class="tb-hex">#fafcfc</span><p>Page</p></div>
+<div class="" style="--c: var(--brand-white); --ink: var(--brand-ink)"><span class="tb-name">white</span><span class="tb-hex">#ffffff</span><p>Panels and tables</p></div>
+<div class="" style="--c: var(--brand-smoke); --ink: var(--brand-ink)"><span class="tb-name">smoke</span><span class="tb-hex">#f5f5f5</span><p>Code</p></div>
+<div class="" style="--c: var(--brand-mist); --ink: var(--brand-ink)"><span class="tb-name">mist</span><span class="tb-hex">#d1e5e6</span><p>Navbar and banner</p></div>
+<div class="" style="--c: var(--brand-gray); --ink: var(--brand-white)"><span class="tb-name">gray</span><span class="tb-hex">#696969</span><p>Captions, footer</p></div>
+<div class="" style="--c: var(--brand-steel); --ink: var(--brand-white)"><span class="tb-name">steel</span><span class="tb-hex">#496985</span><p>Code text</p></div>
+<div class="" style="--c: var(--brand-ink); --ink: var(--brand-white)"><span class="tb-name">ink</span><span class="tb-hex">#1c2833</span><p>Text</p></div>
+</div>
+<div class="tb-rows">
+<div class="" style="--c: var(--brand-abyss); --ink: var(--brand-fog)"><span class="tb-name">abyss</span><span class="tb-hex">#141d20</span><p>Page</p></div>
+<div class="" style="--c: var(--brand-trench); --ink: var(--brand-fog)"><span class="tb-name">trench</span><span class="tb-hex">#0e1517</span><p>Code blocks, tables</p></div>
+<div class="" style="--c: var(--brand-slate); --ink: var(--brand-fog)"><span class="tb-name">slate</span><span class="tb-hex">#1f2c30</span><p>Inline code, quotes</p></div>
+<div class="" style="--c: var(--brand-lagoon); --ink: var(--brand-fog)"><span class="tb-name">lagoon</span><span class="tb-hex">#173b41</span><p>Navbar and banner</p></div>
+<div class="" style="--c: var(--brand-haze); --ink: var(--brand-ink)"><span class="tb-name">haze</span><span class="tb-hex">#9bacae</span><p>Captions, footer</p></div>
+<div class="" style="--c: var(--brand-steel-light); --ink: var(--brand-ink)"><span class="tb-name">steel-light</span><span class="tb-hex">#8fb0cc</span><p>Code text</p></div>
+<div class="" style="--c: var(--brand-fog); --ink: var(--brand-ink)"><span class="tb-name">fog</span><span class="tb-hex">#dbe6e7</span><p>Text</p></div>
+</div>
+</div>
+```
+
+## Supporting colors
+
+Each comes as a pair. The first is for light mode and the second for dark mode.
+
+```{=html}
+<div class="tb-pairs">
+<div><i style="--a: var(--brand-sage); --b: var(--brand-sage-light)"></i><span class="tb-name">sage</span><span class="tb-hex">#6b9f7f</span><span class="tb-name">sage-light</span><span class="tb-hex">#8cc3a2</span><p>Tips and success</p></div>
+<div><i style="--a: var(--brand-berry); --b: var(--brand-berry-light)"></i><span class="tb-name">berry</span><span class="tb-hex">#b5495b</span><span class="tb-name">berry-light</span><span class="tb-hex">#e58a9a</span><p>Important notes and danger</p></div>
+<div><i style="--a: var(--brand-rust); --b: var(--brand-rust-light)"></i><span class="tb-name">rust</span><span class="tb-hex">#cf6a45</span><span class="tb-name">rust-light</span><span class="tb-hex">#e89573</span><p>Caution</p></div>
+<div><i style="--a: var(--brand-gold); --b: var(--brand-gold-light)"></i><span class="tb-name">gold</span><span class="tb-hex">#d4a02f</span><span class="tb-name">gold-light</span><span class="tb-hex">#e6bd5c</span><p>Warnings</p></div>
+<div><i style="--a: var(--brand-steel); --b: var(--brand-steel-light)"></i><span class="tb-name">steel</span><span class="tb-hex">#496985</span><span class="tb-name">steel-light</span><span class="tb-hex">#8fb0cc</span><p>Code and info</p></div>
+</div>
+```
+
+## Color roles
+
+Choose a color by its role and it follows the reader's light or dark mode. The number is its contrast ratio against the page.
+
+| Role | Light mode | Dark mode |
+|---|---|---|
+| Text | [[]{.tb-chip style="--c: var(--brand-ink)"}ink]{.text-nowrap} [14.6]{.tb-ratio} | [[]{.tb-chip style="--c: var(--brand-fog)"}fog]{.text-nowrap} [13.4]{.tb-ratio} |
+| Headings | [[]{.tb-chip style="--c: var(--brand-ink)"}ink]{.text-nowrap} [14.6]{.tb-ratio} | [[]{.tb-chip style="--c: var(--brand-mist-light)"}mist-light]{.text-nowrap} [15.5]{.tb-ratio} |
+| Links | [[]{.tb-chip style="--c: var(--brand-teal-deep)"}teal-deep]{.text-nowrap} [5.6]{.tb-ratio} | [[]{.tb-chip style="--c: var(--brand-teal-light)"}teal-light]{.text-nowrap} [9.8]{.tb-ratio} |
+| Primary | [[]{.tb-chip style="--c: var(--brand-teal)"}teal]{.text-nowrap} [3.3]{.tb-ratio} | [[]{.tb-chip style="--c: var(--brand-teal)"}teal]{.text-nowrap} [5.1]{.tb-ratio} |
+| Secondary | [[]{.tb-chip style="--c: var(--brand-teal-light)"}teal-light]{.text-nowrap} [1.7]{.tb-ratio} | [[]{.tb-chip style="--c: var(--brand-teal-light)"}teal-light]{.text-nowrap} [9.8]{.tb-ratio} |
+| Tertiary | [[]{.tb-chip style="--c: var(--brand-mist)"}mist]{.text-nowrap} [1.3]{.tb-ratio} | [[]{.tb-chip style="--c: var(--brand-mist)"}mist]{.text-nowrap} [13.1]{.tb-ratio} |
+| Success | [[]{.tb-chip style="--c: var(--brand-sage)"}sage]{.text-nowrap} [3.0]{.tb-ratio} | [[]{.tb-chip style="--c: var(--brand-sage-light)"}sage-light]{.text-nowrap} [8.5]{.tb-ratio} |
+| Info | [[]{.tb-chip style="--c: var(--brand-steel)"}steel]{.text-nowrap} [5.6]{.tb-ratio} | [[]{.tb-chip style="--c: var(--brand-steel-light)"}steel-light]{.text-nowrap} [7.5]{.tb-ratio} |
+| Warning | [[]{.tb-chip style="--c: var(--brand-gold)"}gold]{.text-nowrap} [2.3]{.tb-ratio} | [[]{.tb-chip style="--c: var(--brand-gold-light)"}gold-light]{.text-nowrap} [9.6]{.tb-ratio} |
+| Danger | [[]{.tb-chip style="--c: var(--brand-berry)"}berry]{.text-nowrap} [5.0]{.tb-ratio} | [[]{.tb-chip style="--c: var(--brand-berry-light)"}berry-light]{.text-nowrap} [6.9]{.tb-ratio} |
+
+Secondary and tertiary are fill colors. Set ink on them for text.
+
+## Light and dark
+
+The same page in both modes. The layout and the type stay the same.
+
+```{=html}
+<div class="tb-modes">
+<div class="tb-window tb-light">
+<div class="tb-bar">Course<span>Schedule</span><span>Contents</span></div>
+<div class="tb-title tb-digits"><strong>Light mode</strong>Sample lesson</div>
+<div class="tb-body">
+<span class="tb-name">Getting started</span>
+<p>Body text with <u>a link</u> and <code>inline code</code>.</p>
+<div class="tb-block">quarto render lesson.qmd</div>
+<div class="tb-quote">A blockquote on a teal tint.</div>
+<dl><dt>Banner</dt><dd>mist</dd><dt>Page</dt><dd>frost</dd><dt>Code</dt><dd>smoke</dd><dt>Blockquote</dt><dd>mist-light</dd></dl>
+</div>
+</div>
+<div class="tb-window tb-dark">
+<div class="tb-bar">Course<span>Schedule</span><span>Contents</span></div>
+<div class="tb-title tb-digits"><strong>Dark mode</strong>Sample lesson</div>
+<div class="tb-body">
+<span class="tb-name">Getting started</span>
+<p>Body text with <u>a link</u> and <code>inline code</code>.</p>
+<div class="tb-block">quarto render lesson.qmd</div>
+<div class="tb-quote">A blockquote on a teal tint.</div>
+<dl><dt>Banner</dt><dd>lagoon</dd><dt>Page</dt><dd>abyss</dd><dt>Code block</dt><dd>trench</dd><dt>Blockquote</dt><dd>slate</dd></dl>
+</div>
+</div>
+</div>
+```
+
+## Typography
+
+Albert Sans sets text and headings. Fira Mono sets code.
+
+```{=html}
+<div class="tb-modes">
+<div class="tb-face"><b>Albert Sans</b><p>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p><p><span style="font-weight: 300">Light 300</span><span>Regular 400</span><span style="font-weight: 500">Medium 500</span><span style="font-weight: 600">Semibold 600</span><span style="font-weight: 700">Bold 700</span></p></div>
+<div class="tb-face" style="font-family: var(--bs-font-monospace)"><b style="font-weight: 500">Fira Mono</b><p>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p><p><span>Regular 400</span><span style="font-weight: 500">Medium 500</span><span style="font-weight: 700">Bold 700</span></p></div>
+</div>
+<div class="tb-scale">
+<div><span class="tb-hex">h1, 1.802rem, 32px</span><span style="font-size: 1.802rem">Page title</span></div>
+<div><span class="tb-hex">h2, 1.602rem, 29px</span><span style="font-size: 1.602rem">Section</span></div>
+<div><span class="tb-hex">h3, 1.424rem, 26px</span><span style="font-size: 1.424rem">Subsection</span></div>
+<div><span class="tb-hex">h4, 1.266rem, 23px</span><span style="font-size: 1.266rem">Minor heading</span></div>
+<div><span class="tb-hex">h5, 1.125rem, 20px</span><span style="font-size: 1.125rem">Small heading</span></div>
+<div><span class="tb-hex">h6, 1rem, 18px</span><span style="font-size: 1rem">Smallest heading</span></div>
+</div>
+```
+
+- On websites, the first three levels are semibold and the smaller ones regular. Subtitles are light.
+- Websites have an 18px base size, and the pixel values above are rounded. Presentations have 27px on a 1280 by 720 slide.
+
+## Logo
+
+Two leaves and the name. Dark mode has its own version with white lettering.
+
+```{=html}
+<div class="tb-panels tb-modes">
+<figure><div style="--c: var(--brand-mist)"><img src="_extensions/tealium/assets/tealium.svg" alt="Tealium logo with dark lettering"></div><figcaption><strong>tealium</strong>, for light surfaces</figcaption></figure>
+<figure><div style="--c: var(--brand-lagoon)"><img src="_extensions/tealium/assets/tealium-dark.svg" alt="Tealium logo with white lettering"></div><figcaption><strong>tealium-dark</strong>, for dark surfaces</figcaption></figure>
+</div>
+```
+
+- On websites it sits in the navbar when the website sets it there, or in the sidebar when there is no navbar. It follows the light or dark mode.
+- On phones the navbar shows only the leaves, to leave room for the website title.
+- On slides it sits at the top right, and switches to white lettering on dark slides.
+- In Typst PDFs it sits at the top left of the page.
+- Keep the logo unaltered: do not recolor, stretch or rotate it.
+
+## Favicon
+
+The two leaves of the logo, without the name.
+
+![](_extensions/tealium/assets/favicon.png){width=64 fig-alt="Tealium favicon, two teal leaves"}
+
+- It shows in the browser tab of every page of a website, presentations included.
+- It is also the small logo of the brand, which Quarto shows in the navbar unless the website sets another logo.
+- A website with its own favicon keeps it.
+
+## Binary digits
+
+Zeros and ones run across title banners and the cover card.
+
+```{=html}
+<div class="tb-panels">
+<figure><div class="tb-digits tb-grow" style="--c: var(--brand-mist)"></div><figcaption><strong>Drawn</strong><br>Thin, open shapes on an even grid.</figcaption></figure>
+<figure><div class="tb-digits tb-fade" style="--c: var(--brand-mist)"></div><figcaption><strong>Fading</strong><br>Large at the right edge, then smaller, fainter and fewer towards the title.</figcaption></figure>
+<figure><div class="tb-digits tb-repeat" style="--c: var(--brand-mist)"></div><figcaption><strong>Repeating</strong><br>The rows repeat downwards, so tall banners stay covered.</figcaption></figure>
+</div>
+```
+
+- Light mode draws teal on mist. Dark mode draws teal-light on lagoon.
+- On small screens only the faint side of the pattern shows.
+- A custom `title-block-banner` image or color replaces it.
+
+## Grid, shadow and cover
+
+Corners are square throughout. Depth comes from soft shadows.
+
+```{=html}
+<div class="tb-panels">
+<figure><div class="tb-grid"></div><figcaption><strong>Dotted page</strong><br>Small dots every 13px behind websites and slides, enlarged here.</figcaption></figure>
+<figure><div class="tb-pressed" style="--c: var(--brand-white)"><span>Rest</span><span>Hover</span></div><figcaption><strong>Pressed</strong><br>Buttons and cards rest on a shadow that flattens on hover.</figcaption></figure>
+<figure><div class="tb-cover"><div>Title<small>Author</small></div></div><figcaption><strong>Cover card</strong><br>Presentations open with a light card on teal.</figcaption></figure>
+</div>
+```
+
+To put a photo behind the cover card, set it in the presentation. The brand adds a teal tint:
+
+```yaml
+title-slide-attributes:
+  data-background-image: cover.webp
+  data-background-size: cover
+```
+
+## Components
+
+Buttons and badges keep their teals in both modes. One without a color class looks like the primary one.
+
+[Primary]{.btn .btn-primary} [Secondary]{.btn .btn-secondary} [Tertiary]{.btn .btn-tertiary} [Small]{.btn .btn-sm} [Extra small]{.btn .btn-xs}
+
+[Primary]{.badge .badge-primary} [Secondary]{.badge .badge-secondary} [Tertiary]{.badge .badge-tertiary}
+
+::: {.panel-tabset}
+### Active tab
+
+A mist tab with a teal line marks the open panel. In dark mode the tab is lagoon.
+
+### Other tab
+
+Inactive tabs are paler.
+:::
+
+> Blockquotes have a teal rule on a soft tint.
+
+Callouts show their type in the header tint only. The border stays neutral, and the icon follows the text color.
+
+::: {.callout-note}
+Notes use teal.
+:::
+
+::: {.callout-tip}
+Tips use sage.
+:::
+
+::: {.callout-important}
+Important callouts use berry.
+:::
+
+::: {.callout-caution}
+Caution uses rust.
+:::
+
+::: {.callout-warning}
+Warnings use gold.
+:::
+
+The [Report](report/index.qmd) and [Presentation](slides/index.qmd) show more components in context.
+
+## Contrast
+
+Normal text needs at least 4.5:1 to reach the WCAG AA level.
+
+```{=html}
+<div class="tb-panels">
+<figure><div style="--c: var(--brand-frost); --ink: var(--brand-ink)"><div><span class="text-nowrap">ink</span> on <span class="text-nowrap">frost</span></div></div><figcaption><strong>14.6:1</strong> Text</figcaption></figure>
+<figure><div style="--c: var(--brand-frost); --ink: var(--brand-teal-deep)"><div><span class="text-nowrap">teal-deep</span> on <span class="text-nowrap">frost</span></div></div><figcaption><strong>5.6:1</strong> Links in light mode</figcaption></figure>
+<figure><div style="--c: var(--brand-teal-dark); --ink: var(--brand-smoke)"><div><span class="text-nowrap">smoke</span> on <span class="text-nowrap">teal-dark</span></div></div><figcaption><strong>4.8:1</strong> Primary buttons and badges</figcaption></figure>
+<figure><div style="--c: var(--brand-mist); --ink: var(--brand-ink)"><div><span class="text-nowrap">ink</span> on <span class="text-nowrap">mist</span></div></div><figcaption><strong>11.5:1</strong> Titles on the banner</figcaption></figure>
+<figure><div style="--c: var(--brand-smoke); --ink: var(--brand-steel)"><div><span class="text-nowrap">steel</span> on <span class="text-nowrap">smoke</span></div></div><figcaption><strong>5.3:1</strong> Code</figcaption></figure>
+<figure><div style="--c: var(--brand-abyss); --ink: var(--brand-teal-light)"><div><span class="text-nowrap">teal-light</span> on <span class="text-nowrap">abyss</span></div></div><figcaption><strong>9.8:1</strong> Links in dark mode</figcaption></figure>
+</div>
+```
+
+- Teal reaches 3.3:1 on the light page. Use it for rules, icons and large headings, and choose teal-deep for text.
+- The current page in the navbar is teal-deep on mist, at 4.4:1. It is also bold, so it doesn't rely on color alone.
+
+## Using the colors
+
+Every color on this page is available by name, in CSS as a variable and in Quarto as a shortcode.
+
+```css
+.key-result {
+  border-left: 4px solid var(--brand-teal);
+}
+```
+
+```markdown
+Our teal is {{{< brand color teal >}}}.
+```
+
+For a color that follows the light or dark mode, use the variable of a role: `--bs-primary`, `--bs-secondary`, `--bs-success`, `--bs-info`, `--bs-warning` or `--bs-danger`.
