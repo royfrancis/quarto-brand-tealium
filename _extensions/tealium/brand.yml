@@ -305,6 +305,13 @@ defaults:
         "secondary": ($brand-teal-light, $brand-ink),
         "tertiary": ($brand-mist, $brand-ink)
       );
+      @if $dark {
+        $fills: (
+          "primary": ($brand-teal-dark, $brand-smoke),
+          "secondary": ($brand-lagoon, $brand-teal-light),
+          "tertiary": ($brand-slate, $brand-mist)
+        );
+      }
       $colors: ("primary": $primary, "secondary": $secondary, "tertiary": $tertiary, "success": $success, "info": $info, "warning": $warning, "danger": $danger);
       @each $name, $color in $colors {
         $tone: map-get($fills, $name);
@@ -314,8 +321,8 @@ defaults:
         main .btn-#{$name}#{$plain} {
           @each $state, $shade in ("": 0%, "hover-": 5%, "active-": 10%, "disabled-": 0%) {
             --bs-btn-#{$state}color: #{$text};
-            --bs-btn-#{$state}bg: #{darken($fill, $shade)};
-            --bs-btn-#{$state}border-color: #{darken($fill, $shade)};
+            --bs-btn-#{$state}bg: #{if($dark, lighten($fill, $shade), darken($fill, $shade))};
+            --bs-btn-#{$state}border-color: var(--bs-btn-#{$state}bg);
           }
         }
         .badge#{if($name == "primary", ':not([class*="bg-"])', ".badge-#{$name}")} {

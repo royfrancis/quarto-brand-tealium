@@ -114,13 +114,26 @@ html.reveal-print .reveal .slides #title-slide[data-background-color="#37757d"] 
     border-radius: var(--tealium-radius);
     box-shadow: none;
   }
+  /* Buttons and badges are darker in dark decks and on slides with a dark background */
+  &, .has-light-background {
+    --secondary: var(--brand-teal-light);
+    --secondary-text: var(--brand-ink);
+    --tertiary: var(--brand-mist);
+    --tertiary-text: var(--brand-ink);
+  }
+  .quarto-dark &, .has-dark-background {
+    --secondary: var(--brand-lagoon);
+    --secondary-text: var(--brand-teal-light);
+    --tertiary: var(--brand-slate);
+    --tertiary-text: var(--brand-mist);
+  }
   :is(.btn, .badge, :where(.observablehq button:not([class]))) { display: inline-block; color: var(--brand-smoke); background: var(--brand-teal-dark); border-radius: var(--tealium-radius); }
   :is(.btn, :where(.observablehq button:not([class]))) { padding: 0.35em 0.75em; line-height: 1.2; box-shadow: var(--tealium-shadow); transition: box-shadow 0.15s ease; }
   :is(.btn, :where(.observablehq button:not([class]))):hover { box-shadow: var(--tealium-shadow-low); }
   .badge { padding: 0.05em 0.4em; font-size: 0.8em; }
   :is(.btn, .badge) a { color: inherit; text-decoration: none; }
-  :is(.btn-secondary, .badge-secondary) { color: var(--brand-ink); background: var(--brand-teal-light); }
-  :is(.btn-tertiary, .badge-tertiary) { color: var(--brand-ink); background: var(--brand-mist); }
+  :is(.btn-secondary, .badge-secondary) { color: var(--secondary-text); background: var(--secondary); }
+  :is(.btn-tertiary, .badge-tertiary) { color: var(--tertiary-text); background: var(--tertiary); }
   [style*="background-color"] { color: var(--brand-ink); }
 
   /* Tabs underlined in teal above an outlined panel. The line is drawn inside the tab bar, so the tab underline sits on it */
