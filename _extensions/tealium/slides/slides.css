@@ -5,11 +5,13 @@ body.reveal-viewport {
 }
 
 /* Teal cover, darker towards the logo. Skipped when a deck sets its own cover color, and a cover image gets a teal tint and the same shade behind the logo */
-.reveal:has(#title-slide[data-background-color="#37757d"]) :is(.backgrounds, .pdf-page:first-child, .scroll-page:first-child .scroll-page-content) > .slide-background:first-child {
+.reveal:has(#title-slide[data-background-color="#37757d"]) :is(.backgrounds, .pdf-page:first-child, .scroll-page:first-child .scroll-page-content) > .slide-background:first-child,
+.reveal .slides #title-slide[data-letterbox] > .background-color-div[style*="rgb(55, 117, 125)"] {
   background-image: linear-gradient(var(--brand-lagoon), transparent 60%), radial-gradient(rgb(166 203 207 / 0.35) 0.65px, transparent 0.65px);
   background-size: auto, 13px 13px;
 }
-.reveal:has(#title-slide[data-background-color="#37757d"][data-background-image]) :is(.backgrounds, .pdf-page:first-child, .scroll-page:first-child .scroll-page-content) > .slide-background:first-child .slide-background-content::after {
+.reveal:has(#title-slide[data-background-color="#37757d"][data-background-image]) :is(.backgrounds, .pdf-page:first-child, .scroll-page:first-child .scroll-page-content) > .slide-background:first-child .slide-background-content::after,
+.reveal .slides #title-slide[data-letterbox] > .background-color-div[style*="rgb(55, 117, 125)"] ~ .background-image-div::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -17,7 +19,7 @@ body.reveal-viewport {
 }
 
 /* Cover card with a teal edge and the binary digits of the web title block */
-.reveal .slides #title-slide[data-background-color="#37757d"] {
+.reveal .slides :is(#title-slide[data-background-color="#37757d"], #title-slide[data-letterbox]:has(> .background-color-div[style*="rgb(55, 117, 125)"]) .title-container) {
   left: 0;
   right: 0;
   box-sizing: border-box;
@@ -320,4 +322,18 @@ html.reveal-print .reveal:has(.slide-logo[src*="assets/tealium"]) {
   }
   .quarto-dark & .pdf-page:not(:has(> .has-light-background))::after,
   .pdf-page:has(> .has-dark-background)::after { background-image: var(--tealium-logo-on-dark); }
+}
+
+/* Letterbox format. Its cover has other elements inside the card: text on the left, and the hero image of the deck on the right */
+.reveal .slides #title-slide[data-letterbox] {
+  .title-parent { display: grid; align-items: center; gap: 2em; }
+  .title-two { grid-template-columns: 1fr 1fr; }
+  .affiliation { display: block; font-size: 0.7em; opacity: 0.75; }
+  .hero { margin: 0; }
+}
+/* Letterbox shows the dark logos only on slides with their own dark background. Show them in dark decks too, except on light slides */
+html:not(.reveal-print) .quarto-dark .reveal:not(.has-light-background) .slides .quarto-revealjs-letterbox-logos,
+html.reveal-print .quarto-dark .reveal .pdf-page:not(:has(> .has-light-background)) .quarto-revealjs-letterbox-logos {
+  .quarto-revealjs-letterbox-logo-light { display: none; }
+  .quarto-revealjs-letterbox-logo-dark { display: block; }
 }
