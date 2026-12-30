@@ -1,6 +1,7 @@
 /* Dotted page */
 body.reveal-viewport {
   background: radial-gradient(var(--brand-teal-light) 0.65px, #f5f9f9 0.65px) 0 0 / 13px 13px;
+  &.quarto-dark { background: radial-gradient(color-mix(in srgb, var(--brand-teal-light) 22%, var(--brand-abyss)) 0.65px, var(--brand-abyss) 0.65px) 0 0 / 13px 13px; }
 }
 
 /* Teal cover, darker towards the logo. Skipped when a deck sets its own cover color, and a cover image gets a teal tint and the same shade behind the logo */
@@ -99,6 +100,8 @@ html.reveal-print .reveal .slides #title-slide[data-background-color="#37757d"] 
   :is(pre, code, div.sourceCode) { border: 0; border-radius: var(--tealium-radius); }
   kbd { font-size: 0.75em; padding: 0.1em 0.4em; }
   table { font-size: 0.8em; background: var(--brand-white); }
+  .quarto-dark & table, .has-dark-background table { background: var(--brand-trench); }
+  .has-light-background table { background: var(--brand-white); }
   :is(th, td) { vertical-align: middle; }
   blockquote {
     width: auto;
@@ -111,9 +114,9 @@ html.reveal-print .reveal .slides #title-slide[data-background-color="#37757d"] 
     border-radius: var(--tealium-radius);
     box-shadow: none;
   }
-  :is(.btn, .badge) { display: inline-block; color: var(--brand-smoke); background: var(--brand-teal-dark); border-radius: var(--tealium-radius); }
-  .btn { padding: 0.35em 0.75em; line-height: 1.2; box-shadow: var(--tealium-shadow); transition: box-shadow 0.15s ease; }
-  .btn:hover { box-shadow: var(--tealium-shadow-low); }
+  :is(.btn, .badge, :where(.observablehq button:not([class]))) { display: inline-block; color: var(--brand-smoke); background: var(--brand-teal-dark); border-radius: var(--tealium-radius); }
+  :is(.btn, :where(.observablehq button:not([class]))) { padding: 0.35em 0.75em; line-height: 1.2; box-shadow: var(--tealium-shadow); transition: box-shadow 0.15s ease; }
+  :is(.btn, :where(.observablehq button:not([class]))):hover { box-shadow: var(--tealium-shadow-low); }
   .badge { padding: 0.05em 0.4em; font-size: 0.8em; }
   :is(.btn, .badge) a { color: inherit; text-decoration: none; }
   :is(.btn-secondary, .badge-secondary) { color: var(--brand-ink); background: var(--brand-teal-light); }
@@ -142,6 +145,89 @@ html.reveal-print .reveal .slides #title-slide[data-background-color="#37757d"] 
   .callout.callout-warning .callout-icon::before { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" fill="rgb(28, 40, 51)" viewBox="0 0 512 512"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm0-384c13.3 0 24 10.7 24 24V264c0 13.3-10.7 24-24 24s-24-10.7-24-24V152c0-13.3 10.7-24 24-24zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/></svg>'); }
   .callout.callout-caution .callout-icon::before { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" fill="rgb(28, 40, 51)" viewBox="0 0 512 512"><path d="M256 32c14.2 0 27.3 7.5 34.5 19.8l216 368c7.3 12.4 7.3 27.7 .2 40.1S486.3 480 472 480H40c-14.3 0-27.6-7.7-34.7-20.1s-7-27.8 .2-40.1l216-368C228.7 39.5 241.8 32 256 32zm0 128c-13.3 0-24 10.7-24 24V296c0 13.3 10.7 24 24 24s24-10.7 24-24V184c0-13.3-10.7-24-24-24zm32 224a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></svg>'); }
   .callout.callout-important .callout-icon::before { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" fill="rgb(28, 40, 51)" viewBox="0 0 512 512"><path fill-rule="evenodd" d="M64 0h384a64 64 0 0 1 64 64v384a64 64 0 0 1-64 64H64a64 64 0 0 1-64-64V64A64 64 0 0 1 64 0zM256 112a32 32 0 0 1 32 32v128a32 32 0 0 1-64 0V144a32 32 0 0 1 32-32zM256 336a40 40 0 1 1 0 80a40 40 0 1 1 0-80z"/></svg>'); }
+
+  :where(.observablehq button) { border: 0; }
+  /* Observable widgets, in the look that the brand gives them on websites */
+  .observablehq {
+    --field: var(--quarto-body-bg);
+    --field-text: var(--quarto-body-color);
+    --field-muted: color-mix(in srgb, var(--field-text) 8%, var(--field));
+    --field-hint: color-mix(in srgb, var(--field-text) 65%, var(--field));
+    --field-line: var(--tealium-border);
+    --field-radius: var(--tealium-radius);
+    --accent: var(--brand-teal);
+    --accent-text: var(--brand-ink);
+    --check: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m6 10 3 3 6-6"/></svg>');
+    --dash: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="none" stroke="black" stroke-linecap="round" stroke-width="3" d="M6 10h8"/></svg>');
+    --dot: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 8 8"><circle r="2" fill="black"/></svg>');
+    form { --label-width: 8em; --input-width: 19em; margin-block: 0.4em; font: inherit; font-size: 0.8em; }
+    form[class*="textarea"] { --input-width: 26em; }
+    form > label { padding-block: 0.35em; }
+    > :is(input, select, textarea, button) { font: inherit; font-size: 0.8em; }
+    button:disabled { opacity: 0.65; pointer-events: none; }
+    :is(input:not([type="range"], [type="checkbox"], [type="radio"]), select, textarea) {
+      box-sizing: border-box;
+      height: auto;
+      padding: 0.3em 0.6em;
+      color: var(--field-text);
+      line-height: 1.4;
+      background-color: var(--field);
+      border: 1px solid var(--field-line);
+      border-radius: var(--field-radius);
+      &:focus { border-color: color-mix(in srgb, var(--accent) 50%, white); outline: 0; box-shadow: 0 0 0 0.2em color-mix(in srgb, var(--accent) 25%, transparent); }
+      &:disabled { background-color: var(--field-muted); opacity: 1; }
+      &::placeholder { color: var(--field-hint); opacity: 1; }
+    }
+    input[type="color"] { height: 2em; }
+    input[type="file"]::file-selector-button { margin: -0.3em 0.6em -0.3em -0.6em; padding: 0.3em 0.6em; color: inherit; font: inherit; background: var(--field-muted); border: 0; border-right: 1px solid var(--field-line); }
+    :is([type="checkbox"], [type="radio"]) {
+      width: 1em;
+      height: 1em;
+      appearance: none;
+      background: var(--field) center / contain no-repeat;
+      border: 1px solid var(--field-hint);
+      border-radius: 0;
+      &:is(:checked, :indeterminate) { background-color: var(--accent); border-color: var(--accent); }
+      &:checked { background-image: var(--check); }
+      &:indeterminate { background-image: var(--dash); }
+      &:disabled { opacity: 0.5; }
+    }
+    [type="radio"] { border-radius: 50%; }
+    [type="radio"]:checked { background-image: var(--dot); }
+    [type="radio"]:indeterminate { background: var(--field); border-color: var(--field-hint); }
+    [type="range"] {
+      height: 1em;
+      appearance: none;
+      background: linear-gradient(var(--field-line), var(--field-line)) center / 100% 0.4em no-repeat;
+      border-radius: 1em;
+      &::-webkit-slider-thumb { width: 1em; height: 1em; appearance: none; background: var(--accent); border-radius: 50%; }
+      &::-moz-range-thumb { width: 1em; height: 1em; background: var(--accent); border: 0; border-radius: 50%; }
+      &:disabled::-webkit-slider-thumb { background: var(--field-hint); }
+      &:disabled::-moz-range-thumb { background: var(--field-hint); }
+    }
+    :is([type="checkbox"], [type="radio"], [type="range"]):focus-visible { outline: 0.2em solid color-mix(in srgb, var(--accent) 40%, transparent); }
+    /* The gradient covers the gray that browsers add to a selected option */
+    [multiple] option:checked { -webkit-text-fill-color: var(--accent-text); background: linear-gradient(var(--accent), var(--accent)); }
+    /* Zoom keeps the row height that Observable uses to fit the number of rows */
+    form[class*="table"] {
+      box-sizing: border-box;
+      font-size: 14px;
+      zoom: 1.5;
+      table { width: 100%; background: var(--field); }
+      tr > :is(th, td) { padding-block: 2.8px; line-height: 1.2; border-color: var(--field-line); }
+      thead th { background: var(--field); }
+      tr > :first-child { width: 2em; }
+      input { margin-block: 0; }
+      input:disabled { opacity: 0; }
+    }
+    [class^="plot-"] { font-family: inherit; background: none; }
+    [class*="-swatches"] { font-size: 0.6em; }
+    [aria-label="tip"] { fill: var(--field); }
+  }
+  /* Dark decks, and slides with their own background color */
+  .quarto-dark & .observablehq { color-scheme: dark; }
+  .has-dark-background .observablehq { --field: var(--brand-abyss); --field-text: var(--brand-fog); color-scheme: dark; }
+  .has-light-background .observablehq { --field: var(--brand-white); --field-text: var(--brand-ink); color-scheme: light; }
 }
 
 /* Brand logo above the slide content, which leaves the bottom corner to the slide number. A logo set by the deck keeps the Quarto position */
