@@ -95,7 +95,7 @@ To update the extension to the latest version, run:
 quarto update royfrancis/quarto-brand-tealium
 ```
 
-See the [Branding](branding.qmd) page for colors and type, and the [Report](report/index.qmd) and [Presentation](slides/index.qmd) for examples.
+See the [Branding](branding.qmd) page for colors and type, and the [Report](report/index.qmd), [Presentation](slides/index.qmd) and [Letterbox presentation](slides-letterbox/index.qmd) for examples.
 
 The brand carries the look of the [tealium](https://github.com/royfrancis/tealium) course website template to any Quarto project.
 
