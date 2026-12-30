@@ -484,9 +484,6 @@ defaults:
       html:
         title-block-banner: true
         fig-align: left
-        highlight-style:
-          light: arrow
-          dark: nord
       revealjs:
         # Quarto would otherwise use the small logo here
         logo:
@@ -495,8 +492,10 @@ defaults:
         width: 1280
         height: 720
         fontsize: 27px
-        # Quarto reads this from a brand only in camel case. Documents use the usual name with a hyphen
+        transition: fade
+        # Quarto reads these two from a brand only in camel case. Documents use the usual names with hyphens
         slideNumber: true
+        transitionSpeed: fast
         title-slide-attributes:
           data-background-color: "#37757d"
         revealjs-plugins:
