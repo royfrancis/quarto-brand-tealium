@@ -163,6 +163,7 @@ defaults:
       navbar-bg: "if(lightness($body-bg) < 50%, $brand-lagoon, $brand-mist)"
       navbar-fg: "if(lightness($body-bg) < 50%, $brand-mist, $brand-ink)"
       navbar-hl: "if(lightness($body-bg) < 50%, $brand-teal-light, $brand-teal-deep)"
+      dropdown-link-hover-bg: "if(lightness($body-bg) < 50%, $brand-lagoon, $brand-smoke)"
       footer-bg: "$body-bg"
       footer-fg: "if(lightness($body-bg) < 50%, $brand-haze, $brand-gray)"
       quarto-search-collapse-icon-size: "1.1rem"
@@ -351,6 +352,7 @@ defaults:
       }
       /* Outline buttons that would be too faint */
       main .btn-outline-dark { @include button-outline-variant($body-color, $body-bg); }
+      .badge.bg-light.text-dark { color: $body-color !important; } /* both classes are dark in dark mode */
       main .btn-outline-secondary { --bs-btn-color: #{if($dark, $secondary, $body-color)}; }
       .btn a, .badge a { color: inherit !important; text-decoration: none; }
       @each $name, $color in map-merge($colors, ("light": $gray-500, "dark": $body-color)) {

@@ -27,7 +27,7 @@ Teal is the brand color. The darker teals are for links and buttons, and the lig
 <div class="tb-main tb-digits" style="--c: var(--brand-teal); --ink: var(--brand-ink)"><span class="tb-name">teal</span><span class="tb-hex">#4c979f</span><p>The brand color: rules, tab lines, the edge of the cover card and notes</p></div>
 <div class="" style="--c: var(--brand-teal-dark); --ink: var(--brand-white)"><span class="tb-name">teal-dark</span><span class="tb-hex">#37757d</span><p>Primary buttons, badges and presentation covers</p></div>
 <div class="" style="--c: var(--brand-teal-deep); --ink: var(--brand-white)"><span class="tb-name">teal-deep</span><span class="tb-hex">#2f6f77</span><p>Links and the current page in light mode</p></div>
-<div class="" style="--c: var(--brand-teal-light); --ink: var(--brand-ink)"><span class="tb-name">teal-light</span><span class="tb-hex">#a6cbcf</span><p>Secondary buttons, page dots, links in dark mode</p></div>
+<div class="" style="--c: var(--brand-teal-light); --ink: var(--brand-ink)"><span class="tb-name">teal-light</span><span class="tb-hex">#a6cbcf</span><p>Secondary buttons in light mode, page dots, links in dark mode</p></div>
 <div class="" style="--c: var(--brand-mist); --ink: var(--brand-ink)"><span class="tb-name">mist</span><span class="tb-hex">#d1e5e6</span><p>Navbar and title banner in light mode</p></div>
 <div class="tb-wide" style="--c: var(--brand-mist-light); --ink: var(--brand-ink)"><span class="tb-name">mist-light</span><span class="tb-hex">#edf5f5</span><p>Blockquotes and inactive tabs in light mode, headings in dark mode</p></div>
 </div>
@@ -51,8 +51,8 @@ Both modes use cool neutrals with a hint of teal, never pure black.
 <div class="tb-rows">
 <div class="" style="--c: var(--brand-abyss); --ink: var(--brand-fog)"><span class="tb-name">abyss</span><span class="tb-hex">#141d20</span><p>Page</p></div>
 <div class="" style="--c: var(--brand-trench); --ink: var(--brand-fog)"><span class="tb-name">trench</span><span class="tb-hex">#0e1517</span><p>Code blocks, tables</p></div>
-<div class="" style="--c: var(--brand-slate); --ink: var(--brand-fog)"><span class="tb-name">slate</span><span class="tb-hex">#1f2c30</span><p>Inline code, quotes</p></div>
-<div class="" style="--c: var(--brand-lagoon); --ink: var(--brand-fog)"><span class="tb-name">lagoon</span><span class="tb-hex">#173b41</span><p>Navbar and banner</p></div>
+<div class="" style="--c: var(--brand-slate); --ink: var(--brand-fog)"><span class="tb-name">slate</span><span class="tb-hex">#1f2c30</span><p>Inline code, quotes, tertiary buttons</p></div>
+<div class="" style="--c: var(--brand-lagoon); --ink: var(--brand-fog)"><span class="tb-name">lagoon</span><span class="tb-hex">#173b41</span><p>Navbar, banner, secondary buttons</p></div>
 <div class="" style="--c: var(--brand-haze); --ink: var(--brand-ink)"><span class="tb-name">haze</span><span class="tb-hex">#9bacae</span><p>Captions, footer</p></div>
 <div class="" style="--c: var(--brand-steel-light); --ink: var(--brand-ink)"><span class="tb-name">steel-light</span><span class="tb-hex">#8fb0cc</span><p>Code text</p></div>
 <div class="" style="--c: var(--brand-fog); --ink: var(--brand-ink)"><span class="tb-name">fog</span><span class="tb-hex">#dbe6e7</span><p>Text</p></div>
@@ -211,7 +211,7 @@ title-slide-attributes:
 
 ## Components
 
-Buttons and badges keep their teals in both modes. One without a color class looks like the primary one.
+Secondary and tertiary buttons and badges take darker teals in dark mode. One without a color class looks like the primary one.
 
 [Primary]{.btn .btn-primary} [Secondary]{.btn .btn-secondary} [Tertiary]{.btn .btn-tertiary} [Small]{.btn .btn-sm} [Extra small]{.btn .btn-xs}
 
