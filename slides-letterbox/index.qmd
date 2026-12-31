@@ -6,7 +6,7 @@ author: "Roy Francis"
 format:
   tealium-revealjs:
     logo-left:
-      path: assets/nbis.webp
+      path: assets/nbis.svg
       alt: NBIS
       url: https://nbis.se
     logo-right:
@@ -72,7 +72,7 @@ Add a logo to the left and right corner at the top of the slides. Each logo can 
 format:
   tealium-revealjs:
     logo-left:
-      path: assets/nbis.webp
+      path: assets/nbis.svg
       alt: NBIS
       url: https://nbis.se
     logo-right:
