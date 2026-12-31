@@ -292,11 +292,15 @@ body:not(.quarto-dark) .reveal {
 .reveal.has-logo:has(.slide-logo[src*="assets/tealium"]) .slide-number { inset: auto 10px 10px auto; }
 .reveal .slide-number { font-family: var(--r-main-font); }
 .reveal .slide-number a { text-decoration: none; }
+/* No number on the title slide. In print, each page has its own number */
+html:not(.reveal-print) .reveal:has(#title-slide.present) .slide-number,
+html.reveal-print .pdf-page:has(> #title-slide) .slide-number { display: none !important; }
 /* Light controls and white lettering on dark slides */
 .reveal.has-dark-background .footer { color: rgb(255 255 255 / 0.75) !important; }
 html:not(.reveal-print) .reveal.has-dark-background :is(.slide-number, .slide-number a),
 html.reveal-print .pdf-page:has(> .has-dark-background) :is(.slide-number, .slide-number a) { color: rgb(255 255 255 / 0.75) !important; }
-.reveal.has-dark-background :is(.slide-menu-button, .slide-chalkboard-buttons) { filter: brightness(0) invert(0.85); }
+/* Light gray buttons on dark slides, also on plain slides in dark decks */
+:is(.reveal.has-dark-background, .quarto-dark .reveal:not(.has-light-background)) :is(.slide-menu-button, .slide-chalkboard-buttons) { filter: brightness(0) invert(0.85); }
 .reveal.has-dark-background .slide-logo[src$="assets/tealium.svg"] { content: var(--tealium-logo-on-dark); }
 /* Dark numbers on light slides in dark decks. In print, each page follows its own slide */
 html:not(.reveal-print) .quarto-dark .reveal.has-light-background :is(.slide-number, .slide-number a),
